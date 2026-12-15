@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>제주픽 샘플 메뉴판 · Jejupick Multilingual QR Menu</title>
+<meta name="description" content="제주픽 AI 다국어 QR 메뉴판 샘플 — 한/영/일/중 언어 탭으로 바로 전환되는 제주 흑돼지·향토음식 메뉴판입니다.">
+<meta name="theme-color" content="#faf6f0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23e2571f'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle' fill='white' font-family='sans-serif'%3E%F0%9F%8D%B3%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#faf6f0; --paper:#ffffff; --ink:#191715; --ink2:#4b453e; --muted:#8a8177;
+    --line:#ece4d9; --accent:#e2571f; --accent-soft:#fdece3; --dark:#211f1d;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);line-height:1.5;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Hiragino Sans","PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+
+  /* ---------- sticky header ---------- */
+  .top{position:sticky;top:0;z-index:30;background:rgba(250,246,240,.94);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+  .top-in{max-width:720px;margin:0 auto;padding:10px 16px 0}
+  .brand{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .brand-name{display:flex;align-items:center;gap:8px;min-width:0}
+  .brand-mark{width:26px;height:26px;flex:0 0 auto;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:14px}
+  .brand h1{font-size:15px;letter-spacing:-.01em;margin:0;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sample-pill{flex:0 0 auto;font-size:11px;font-weight:700;color:#b2400f;background:var(--accent-soft);padding:3px 8px;border-radius:999px;letter-spacing:.02em}
+
+  .langs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:10px 0 9px;padding:4px;background:#efe7db;border-radius:13px}
+  .langs button{
+    appearance:none;border:0;background:transparent;font:inherit;font-size:13px;font-weight:700;
+    color:#6c635a;padding:8px 0;border-radius:10px;cursor:pointer;transition:background .18s,color .18s,box-shadow .18s;
+    -webkit-tap-highlight-color:transparent;letter-spacing:.01em;
+  }
+  .langs button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .langs button:active{transform:scale(.98)}
+
+  .cats{display:flex;gap:7px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .cats::-webkit-scrollbar{display:none}
+  .cats a{
+    flex:0 0 auto;font-size:12.5px;font-weight:600;color:var(--ink2);text-decoration:none;
+    padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;white-space:nowrap;
+  }
+  .cats a.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+
+  /* ---------- hero ---------- */
+  .hero{max-width:720px;margin:0 auto;padding:20px 16px 2px}
+  .hero .kicker{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+  .hero h2{font-size:25px;line-height:1.22;letter-spacing:-.025em;margin:0 0 8px;font-weight:800}
+  .hero p{margin:0;font-size:13.5px;color:var(--muted)}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .hero .meta span{font-size:11.5px;font-weight:600;color:var(--ink2);background:#fff;border:1px solid var(--line);padding:4px 9px;border-radius:999px}
+
+  /* ---------- menu ---------- */
+  main{max-width:720px;margin:0 auto;padding:0 16px 8px}
+  .cat{margin-top:26px;scroll-margin-top:150px}
+  .cat-head{display:flex;align-items:center;gap:7px;margin:0 0 10px}
+  .cat-head h3{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0}
+  .cat-head .rule{flex:1;height:1px;background:var(--line)}
+
+  .item{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px;margin-bottom:9px}
+  .item-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .item-name{font-size:15px;font-weight:700;letter-spacing:-.015em;margin:0;line-height:1.35}
+  .item-name .badge{font-size:9.5px;font-weight:800;letter-spacing:.03em;padding:2px 6px;border-radius:5px;background:var(--dark);color:#fff;margin-left:6px;vertical-align:2px;white-space:nowrap}
+  .item-name .badge.pop{background:var(--accent)}
+  .item-price{flex:0 0 auto;font-size:14.5px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .item-desc{font-size:12.5px;color:var(--muted);margin:4px 0 0;line-height:1.5}
+  .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+  .tag{font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:6px;background:#f4efe7;color:#7a7168;letter-spacing:.01em}
+  .tag.spicy{background:var(--accent-soft);color:#c1470f}
+  .tag.alc{background:#eef1f6;color:#4a5a74}
+
+  /* ---------- info ---------- */
+  .info{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px;margin-top:26px}
+  .info h3{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 11px}
+  .info dl{display:grid;grid-template-columns:auto 1fr;gap:9px 16px;margin:0;font-size:12.5px}
+  .info dt{color:var(--muted);white-space:nowrap}
+  .info dd{margin:0;color:var(--ink2)}
+  .info .allergy{margin:13px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:12px;color:var(--ink2);line-height:1.6}
+
+  footer{max-width:720px;margin:0 auto;padding:22px 16px 40px;text-align:center}
+  footer p{margin:0 0 6px;font-size:11.5px;color:var(--muted);line-height:1.6}
+  footer a{color:var(--ink2);font-weight:600;text-decoration:none;border-bottom:1px solid var(--line)}
+  .powered{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--ink2);margin-top:4px}
+  .powered .dot{width:5px;height:5px;border-radius:50%;background:var(--accent)}
+
+  @media (min-width:560px){
+    .hero h2{font-size:29px}
+    .item{padding:15px 17px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="brand-name">
+        <span class="brand-mark" aria-hidden="true">🍳</span>
+        <h1 id="storeName">제주 흑돼지 명가</h1>
+      </div>
+      <span class="sample-pill" id="samplePill">샘플 메뉴판</span>
+    </div>
+
+    <div class="langs" role="tablist" aria-label="Language">
+      <button type="button" role="tab" data-lang="ko" aria-selected="true">한국어</button>
+      <button type="button" role="tab" data-lang="en" aria-selected="false">English</button>
+      <button type="button" role="tab" data-lang="ja" aria-selected="false">日本語</button>
+      <button type="button" role="tab" data-lang="zh" aria-selected="false">中文</button>
+    </div>
+
+    <nav class="cats" id="cats" aria-label="Menu categories"></nav>
+  </div>
+</header>
+
+<section class="hero">
+  <p class="kicker" id="kicker">제주 흑돼지 · 향토음식</p>
+  <h2 id="heroTitle">제주에서 한 끼, 제대로.</h2>
+  <p id="heroSub">참숯에 구운 흑돼지와 제주 향토 국수·뚝배기를 준비했습니다.</p>
+  <div class="meta" id="heroMeta"></div>
+</section>
+
+<main id="menu" aria-live="polite"></main>
+
+<footer>
+  <p id="footNote"></p>
+  <p><a href="../" id="footLink">제주픽 다국어 QR 메뉴판 소개로 돌아가기</a></p>
+  <span class="powered"><span class="dot" aria-hidden="true"></span>Powered by 제주픽 AI</span>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- UI strings ---------------- */
+  var UI = {
+    ko: {
+      store: "제주 흑돼지 명가",
+      pill: "샘플 메뉴판",
+      kicker: "제주 흑돼지 · 향토음식",
+      title: "제주에서 한 끼, 제대로.",
+      sub: "참숯에 구운 흑돼지와 제주 향토 국수·뚝배기를 준비했습니다.",
+      meta: ["영업 11:00–22:00", "브레이크 15:00–17:00", "2인 이상 권장"],
+      infoTitle: "이용 안내",
+      rows: [
+        ["영업시간", "매일 11:00 – 22:00 (브레이크 15:00 – 17:00)"],
+        ["주문", "카운터에서 주문해 주세요. 테이블 오더는 준비 중입니다."],
+        ["무료 Wi-Fi", "Jejupick_Guest / 비밀번호 1234-5678"],
+        ["주차", "매장 앞 6대, 만차 시 제주시 공영주차장 이용"]
+      ],
+      allergy: "알레르기 안내 · 돼지고기, 해산물(전복·새우·홍합·성게·갈치), 메밀, 유제품이 포함될 수 있습니다. 알레르기가 있으시면 주문 전에 직원에게 말씀해 주세요.",
+      foot: "이 페이지는 제주픽 AI 다국어 QR 메뉴판의 샘플입니다. 실제 매장 정보가 아닙니다.",
+      footLink: "제주픽 다국어 QR 메뉴판 소개로 돌아가기",
+      priceNote: "모든 가격은 원(KRW)"
+    },
+    en: {
+      store: "Jeju Black Pork House",
+      pill: "SAMPLE MENU",
+      kicker: "Jeju Black Pork · Local Cuisine",
+      title: "A proper meal in Jeju.",
+      sub: "Charcoal-grilled black pork, Jeju-style noodles and bubbling seafood pots.",
+      meta: ["Open 11:00–22:00", "Break 15:00–17:00", "For 2+ recommended"],
+      infoTitle: "Good to know",
+      rows: [
+        ["Hours", "Daily 11:00 – 22:00 (break 15:00 – 17:00)"],
+        ["Ordering", "Please order at the counter. Table ordering is coming soon."],
+        ["Free Wi-Fi", "Jejupick_Guest / password 1234-5678"],
+        ["Parking", "6 spaces in front; use the Jeju public lot when full"]
+      ],
+      allergy: "Allergens · Dishes may contain pork, seafood (abalone, shrimp, mussel, sea urchin, hairtail), buckwheat and dairy. Please tell our staff before ordering if you have an allergy.",
+      foot: "This page is a sample of the Jejupick AI multilingual QR menu. It is not a real restaurant.",
+      footLink: "Back to the Jejupick QR menu overview",
+      priceNote: "All prices in KRW"
+    },
+    ja: {
+      store: "済州黒豚の店",
+      pill: "サンプル",
+      kicker: "済州黒豚・郷土料理",
+      title: "済州で、ちゃんとした一食を。",
+      sub: "炭火で焼く黒豚、済州の郷土麺、海鮮の土鍋料理をご用意しました。",
+      meta: ["11:00–22:00", "休憩 15:00–17:00", "2名以上がおすすめ"],
+      infoTitle: "ご案内",
+      rows: [
+        ["営業時間", "毎日 11:00 – 22:00（休憩 15:00 – 17:00）"],
+        ["ご注文", "カウンターでご注文ください。テーブル注文は準備中です。"],
+        ["無料Wi-Fi", "Jejupick_Guest / パスワード 1234-5678"],
+        ["駐車場", "店前に6台。満車の場合は済州市の公共駐車場をご利用ください"]
+      ],
+      allergy: "アレルギー情報 · 豚肉、海鮮（アワビ・エビ・ムール貝・ウニ・太刀魚）、そば、乳製品を含む場合があります。アレルギーのある方はご注文前にスタッフへお伝えください。",
+      foot: "このページは済州ピック AI 多言語QRメニューのサンプルです。実在の店舗情報ではありません。",
+      footLink: "済州ピック QRメニューの紹介へ戻る",
+      priceNote: "価格はすべて韓国ウォン（KRW）"
+    },
+    zh: {
+      store: "济州黑猪肉家",
+      pill: "示例菜单",
+      kicker: "济州黑猪 · 乡土料理",
+      title: "在济州，好好吃一顿。",
+      sub: "炭火烤黑猪肉、济州乡土面条与海鲜砂锅，全部现做现上。",
+      meta: ["营业 11:00–22:00", "休息 15:00–17:00", "建议两人以上"],
+      infoTitle: "用餐须知",
+      rows: [
+        ["营业时间", "每天 11:00 – 22:00（休息 15:00 – 17:00）"],
+        ["点餐", "请到收银台点餐。桌面点餐正在准备中。"],
+        ["免费 Wi-Fi", "Jejupick_Guest / 密码 1234-5678"],
+        ["停车", "店前可停6辆，满位时请使用济州市公共停车场"]
+      ],
+      allergy: "过敏提示 · 菜品可能含有猪肉、海鲜（鲍鱼、虾、青口、海胆、带鱼）、荞麦及乳制品。如有过敏，请在点餐前告知店员。",
+      foot: "本页面为济州匹克 AI 多语言扫码菜单的示例，并非真实门店信息。",
+      footLink: "返回济州匹克扫码菜单介绍",
+      priceNote: "价格均为韩元（KRW）"
+    }
+  };
+
+  /* ---------------- tag strings ---------------- */
+  var TAGS = {
+    pork:    { ko: "돼지고기", en: "Pork", ja: "豚肉", zh: "猪肉" },
+    seafood: { ko: "해산물", en: "Seafood", ja: "海鮮", zh: "海鲜" },
+    fish:    { ko: "생선", en: "Fish", ja: "魚", zh: "鱼类" },
+    spicy:   { ko: "매운맛", en: "Spicy", ja: "辛口", zh: "辣" },
+    charcoal:{ ko: "참숯 구이", en: "Charcoal", ja: "炭火焼き", zh: "炭火" },
+    alc:     { ko: "주류", en: "Alcohol", ja: "アルコール", zh: "含酒精" },
+    veg:     { ko: "채식 가능", en: "Vegetarian", ja: "ベジタリアン", zh: "素食" }
+  };
+
+  var BADGE = {
+    sig:  { ko: "대표", en: "SIGNATURE", ja: "名物", zh: "招牌" },
+    pop:  { ko: "인기", en: "POPULAR", ja: "人気", zh: "人气" }
+  };
+
+  /* ---------------- menu data ---------------- */
+  var CATS = [
+    { id: "signature", icon: "🔥",
+      name: { ko: "흑돼지 구이", en: "Grilled Black Pork", ja: "黒豚焼肉", zh: "黑猪烧烤" } },
+    { id: "noodle", icon: "🍜",
+      name: { ko: "국수 · 탕", en: "Noodles & Soups", ja: "麺・スープ", zh: "面条 · 汤锅" } },
+    { id: "rice", icon: "🍚",
+      name: { ko: "밥 · 구이", en: "Rice & Grilled Fish", ja: "ご飯・焼き魚", zh: "米饭 · 烤鱼" } },
+    { id: "drink", icon: "🍊",
+      name: { ko: "후식 · 음료", en: "Desserts & Drinks", ja: "デザート・飲み物", zh: "甜点 · 饮品" } }
+  ];
+
+  var ITEMS = [
+    {
+      cat: "signature", price: 19000, badge: "sig", tags: ["pork", "charcoal"],
+      name: { ko: "제주 흑돼지 오겹살 (200g)", en: "Jeju Black Pork Belly (200g)", ja: "済州黒豚バラ肉 (200g)", zh: "济州黑猪五花肉 (200g)" },
+      desc: {
+        ko: "제주 흑돼지의 쫄깃한 오겹살. 테이블 참숯 화로에서 직접 구워 드세요.",
+        en: "Springy five-layer belly from Jeju black pigs. Grill it yourself on the charcoal brazier at your table.",
+        ja: "済州黒豚のもちもちしたバラ肉。テーブルの炭火でご自分で焼いてお召し上がりください。",
+        zh: "济州黑猪弹嫩的五花肉，可在桌上炭炉亲手烤制。"
+      }
+    },
+    {
+      cat: "signature", price: 17000, tags: ["pork", "charcoal"],
+      name: { ko: "흑돼지 목살 (200g)", en: "Black Pork Neck (200g)", ja: "黒豚肩ロース (200g)", zh: "黑猪颈肉 (200g)" },
+      desc: {
+        ko: "지방이 적고 부드러운 목살. 담백하게 즐기기 좋습니다.",
+        en: "Lean, tender neck meat — the lighter cut of the two.",
+        ja: "脂身が少なく柔らかい肩ロース。あっさり楽しめます。",
+        zh: "脂肪少、口感柔嫩的颈肉，清淡爽口。"
+      }
+    },
+    {
+      cat: "signature", price: 12000, tags: ["pork", "charcoal"],
+      name: { ko: "흑돼지 껍데기 (150g)", en: "Black Pork Skin (150g)", ja: "黒豚皮 (150g)", zh: "黑猪皮 (150g)" },
+      desc: {
+        ko: "쫄깃한 식감의 별미. 잘 구워 소금에 찍어 드세요.",
+        en: "A chewy local favourite. Grill until crisp and dip in salt.",
+        ja: "コリコリ食感の珍味。よく焼いて塩でどうぞ。",
+        zh: "口感弹牙的特色小菜，烤至酥脆蘸盐食用。"
+      }
+    },
+    {
+      cat: "signature", price: 52000, badge: "pop", tags: ["pork", "charcoal"],
+      name: { ko: "모둠 흑돼지 (600g)", en: "Black Pork Platter (600g)", ja: "黒豚盛り合わせ (600g)", zh: "黑猪拼盘 (600g)" },
+      desc: {
+        ko: "오겹살·목살·껍데기를 한 번에. 2~3인이 나눠 먹기 좋습니다.",
+        en: "Belly, neck and skin together — a good share for two to three.",
+        ja: "バラ・肩ロース・皮の盛り合わせ。2〜3名でシェアに最適。",
+        zh: "五花、颈肉、猪皮一次上齐，适合2~3人分享。"
+      }
+    },
+    {
+      cat: "noodle", price: 9000, badge: "pop", tags: ["pork"],
+      name: { ko: "고기국수", en: "Gogi-guksu (Pork Noodle Soup)", ja: "コギククス（豚肉麺）", zh: "猪肉汤面" },
+      desc: {
+        ko: "돼지고기 육수에 숙면을 넣은 제주 향토국수. 고명으로 수육이 올라갑니다.",
+        en: "Jeju's signature noodle: thin noodles in clear pork broth, topped with sliced pork.",
+        ja: "豚骨スープに細麺を合わせた済州の郷土麺。豚肉の煮込みがのります。",
+        zh: "济州代表面食：猪肉清汤细面，铺上白切肉。"
+      }
+    },
+    {
+      cat: "noodle", price: 9000, tags: ["veg"],
+      name: { ko: "비빔국수", en: "Bibim-guksu (Spicy Cold Noodles)", ja: "ビビンククス（混ぜ麺）", zh: "拌面" },
+      desc: {
+        ko: "새콤달콤한 양념장에 비벼 먹는 국수. 계란과 오이 고명.",
+        en: "Cold noodles tossed in a sweet-and-sour sauce with egg and cucumber.",
+        ja: "甘酸っぱいタレで混ぜる冷たい麺。卵ときゅうり添え。",
+        zh: "酸甜酱料拌冷面，配鸡蛋与黄瓜。"
+      }
+    },
+    {
+      cat: "noodle", price: 15000, tags: ["seafood", "spicy"],
+      name: { ko: "해물뚝배기", en: "Seafood Pot (Ttukbaegi)", ja: "海鮮土鍋", zh: "海鲜砂锅" },
+      desc: {
+        ko: "전복·새우·홍합을 넣고 얼큰하게 끓여 낸 뚝배기. 라면 사리 추가 가능.",
+        en: "A bubbling spicy pot with abalone, shrimp and mussels. Instant noodles can be added.",
+        ja: "アワビ・エビ・ムール貝を入れた辛口の土鍋。ラーメン追加可。",
+        zh: "鲍鱼、虾、青口同煮的香辣砂锅，可加方便面。"
+      }
+    },
+    {
+      cat: "noodle", price: 10000, tags: ["pork"],
+      name: { ko: "몸국", en: "Mom-guk (Pork & Seaweed Soup)", ja: "モムクク（豚肉と海藻のスープ）", zh: "海藻猪肉汤" },
+      desc: {
+        ko: "돼지 육수에 모자반을 넣고 끓인 제주식 해장국. 돼지고기가 듬뿍 들어갑니다.",
+        en: "A Jeju hangover soup of pork broth and mojaban seaweed, generous with pork.",
+        ja: "豚骨スープにモジャバン（海藻）を煮込んだ済州の二日酔いスープ。豚肉たっぷり。",
+        zh: "济州醒酒汤：猪骨汤加入海藻（马尾藻）与大量猪肉。"
+      }
+    },
+    {
+      cat: "rice", price: 16000, tags: ["seafood"],
+      name: { ko: "전복돌솥밥", en: "Abalone Stone-Pot Rice", ja: "アワビ石鍋ご飯", zh: "鲍鱼石锅饭" },
+      desc: {
+        ko: "전복과 표고버섯을 올린 돌솥밥. 마지막에 누룽지에 물을 부어 드세요.",
+        en: "Rice steamed in a stone pot with abalone and shiitake. Pour water on the crust for a finish.",
+        ja: "アワビと椎茸をのせた石鍋ご飯。最後にお湯を注いでおこげをどうぞ。",
+        zh: "鲍鱼与香菇石锅饭，最后加开水品锅巴汤。"
+      }
+    },
+    {
+      cat: "rice", price: 22000, tags: ["fish", "seafood"],
+      name: { ko: "갈치구이 정식", en: "Grilled Hairtail Set", ja: "太刀魚焼き定食", zh: "烤带鱼套餐" },
+      desc: {
+        ko: "제주 은갈치를 소금구이로. 밑반찬 6종과 미역국이 함께 나옵니다.",
+        en: "Jeju silver hairtail grilled with salt, served with six side dishes and seaweed soup.",
+        ja: "済州の銀太刀魚の塩焼き。副菜6種とワカメスープ付き。",
+        zh: "济州银带鱼盐烤，配6种小菜与海带汤。"
+      }
+    },
+    {
+      cat: "rice", price: 18000, tags: ["fish", "seafood"],
+      name: { ko: "고등어구이 정식", en: "Grilled Mackerel Set", ja: "サバ焼き定食", zh: "烤青花鱼套餐" },
+      desc: {
+        ko: "두툼한 고등어 소금구이와 밑반찬, 미역국 세트.",
+        en: "Thick-cut salted mackerel with side dishes and seaweed soup.",
+        ja: "厚切りサバの塩焼きに副菜とワカメスープを添えて。",
+        zh: "厚切青花鱼盐烤，配小菜与海带汤。"
+      }
+    },
+    {
+      cat: "rice", price: 12000, tags: ["seafood"],
+      name: { ko: "성게미역국", en: "Sea Urchin Seaweed Soup", ja: "ウニワカメスープ", zh: "海胆海带汤" },
+      desc: {
+        ko: "제주 성게알을 올린 미역국. 진하고 구수한 맛입니다.",
+        en: "Seaweed soup finished with Jeju sea urchin — deep and savoury.",
+        ja: "済州のウニをのせたワカメスープ。濃厚で香ばしい味わい。",
+        zh: "铺上济州海胆的海带汤，浓郁鲜香。"
+      }
+    },
+    {
+      cat: "drink", price: 6000, tags: ["veg"],
+      name: { ko: "오메기떡 (5개)", en: "Omaegi Rice Cake (5 pcs)", ja: "オメギ餅 (5個)", zh: "济州糯米团 (5个)" },
+      desc: {
+        ko: "제주 찹쌀 반죽에 팥소를 넣어 콩가루를 입힌 떡.",
+        en: "Jeju sticky-rice cakes filled with red bean and dusted with soybean powder.",
+        ja: "済州の餅米に小豆あんを包み、きな粉をまぶした餅。",
+        zh: "济州糯米包红豆馅，外裹黄豆粉。"
+      }
+    },
+    {
+      cat: "drink", price: 6000, tags: ["veg"],
+      name: { ko: "빙떡 (2개)", en: "Bingtteok Crepe Rolls (2 pcs)", ja: "ビンドク（そば皮巻き）2個", zh: "荞麦卷饼 (2个)" },
+      desc: {
+        ko: "메밀전병에 무채소를 말아 만든 제주 전통 간식.",
+        en: "Thin buckwheat crepes rolled with seasoned radish — a Jeju tradition.",
+        ja: "そば粉の薄焼きで大根の和え物を巻いた済州の伝統食。",
+        zh: "荞麦薄饼卷入萝卜丝，济州传统小吃。"
+      }
+    },
+    {
+      cat: "drink", price: 5000, tags: ["veg"],
+      name: { ko: "생 감귤주스", en: "Fresh Tangerine Juice", ja: "生みかんジュース", zh: "鲜榨柑橘汁" },
+      desc: {
+        ko: "제주 감귤을 그대로 착즙했습니다. 시즌에 따라 귤 종류가 달라집니다.",
+        en: "Freshly squeezed Jeju tangerines; the variety changes with the season.",
+        ja: "済州みかんをそのまま搾りました。時期により品種が変わります。",
+        zh: "济州柑橘鲜榨，品种随季节变化。"
+      }
+    },
+    {
+      cat: "drink", price: 7000, tags: ["alc", "veg"],
+      name: { ko: "제주 감귤 막걸리 (750ml)", en: "Jeju Tangerine Makgeolli (750ml)", ja: "済州みかんマッコリ (750ml)", zh: "济州柑橘米酒 (750ml)" },
+      desc: {
+        ko: "감귤 향이 은은한 생막걸리. 알코올 6%.",
+        en: "Fresh rice wine with a soft tangerine note. 6% ABV.",
+        ja: "みかんの香りがほのかな生マッコリ。アルコール6%。",
+        zh: "带柑橘清香的生米酒，酒精度6%。"
+      }
+    },
+    {
+      cat: "drink", price: 1000, tags: [],
+      name: { ko: "공기밥", en: "Steamed Rice", ja: "ライス", zh: "米饭" },
+      desc: { ko: "", en: "", ja: "", zh: "" }
+    }
+  ];
+
+  /* ---------------- render ---------------- */
+  var current = "ko";
+
+  function won(n) { return "₩" + n.toLocaleString("en-US"); }
+
+  function pick(map) { return map[current] || map.ko; }
+
+  function renderChrome(lang) {
+    var u = UI[lang];
+    document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
+    document.getElementById("storeName").textContent = u.store;
+    document.getElementById("samplePill").textContent = u.pill;
+    document.getElementById("kicker").textContent = u.kicker;
+    document.getElementById("heroTitle").textContent = u.title;
+    document.getElementById("heroSub").textContent = u.sub;
+    document.getElementById("footNote").textContent = u.foot;
+    document.getElementById("footLink").textContent = u.footLink;
+    document.title = u.store + " · " + u.pill;
+
+    var meta = document.getElementById("heroMeta");
+    meta.innerHTML = u.meta.concat([u.priceNote]).map(function (t) {
+      return '<span>' + escapeHtml(t) + "</span>";
+    }).join("");
+
+    var cats = document.getElementById("cats");
+    cats.innerHTML = CATS.map(function (c) {
+      return '<a href="#cat-' + c.id + '" data-cat="' + c.id + '">' + c.icon + " " + escapeHtml(pick(c.name)) + "</a>";
+    }).join("");
+    observeCats();
+  }
+
+  function renderMenu(lang) {
+    var u = UI[lang];
+    var menu = document.getElementById("menu");
+    var html = "";
+
+    CATS.forEach(function (c) {
+      var items = ITEMS.filter(function (it) { return it.cat === c.id; });
+      if (!items.length) return;
+      html += '<section class="cat" id="cat-' + c.id + '">';
+      html += '<div class="cat-head"><h3>' + c.icon + " " + escapeHtml(pick(c.name)) + '</h3><span class="rule"></span></div>';
+      items.forEach(function (it) {
+        var badge = it.badge ? '<span class="badge' + (it.badge === "pop" ? " pop" : "") + '">' + escapeHtml(pick(BADGE[it.badge])) + "</span>" : "";
+        var desc = pick(it.desc);
+        var tags = (it.tags || []).map(function (t) {
+          var cls = "tag" + (t === "spicy" ? " spicy" : t === "alc" ? " alc" : "");
+          return '<span class="' + cls + '">' + escapeHtml(pick(TAGS[t])) + "</span>";
+        }).join("");
+        html += '<article class="item">';
+        html += '<div class="item-head"><h4 class="item-name">' + escapeHtml(pick(it.name)) + badge + "</h4>";
+        html += '<span class="item-price">' + won(it.price) + "</span></div>";
+        if (desc) html += '<p class="item-desc">' + escapeHtml(desc) + "</p>";
+        if (tags) html += '<div class="tags">' + tags + "</div>";
+        html += "</article>";
+      });
+      html += "</section>";
+    });
+
+    html += '<section class="info"><h3>' + escapeHtml(u.infoTitle) + "</h3><dl>";
+    u.rows.forEach(function (r) {
+      html += "<dt>" + escapeHtml(r[0]) + "</dt><dd>" + escapeHtml(r[1]) + "</dd>";
+    });
+    html += "</dl><p class=\"allergy\">" + escapeHtml(u.allergy) + "</p></section>";
+
+    menu.innerHTML = html;
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+
+  /* ---------------- category highlight ---------------- */
+  var observer = null;
+  function observeCats() {
+    if (observer) observer.disconnect();
+    var links = Array.prototype.slice.call(document.querySelectorAll("#cats a"));
+    var sections = Array.prototype.slice.call(document.querySelectorAll(".cat"));
+    if (!("IntersectionObserver" in window) || !sections.length) return;
+
+    function activate(id) {
+      links.forEach(function (a) {
+        a.classList.toggle("active", a.getAttribute("data-cat") === id);
+      });
+    }
+    observer = new IntersectionObserver(function (entries) {
+      var visible = entries.filter(function (e) { return e.isIntersecting; });
+      if (visible.length) activate(visible[0].target.id.replace("cat-", ""));
+    }, { rootMargin: "-160px 0px -60% 0px", threshold: 0 });
+    sections.forEach(function (s) { observer.observe(s); });
+    activate(sections[0].id.replace("cat-", ""));
+  }
+
+  /* ---------------- language switching ---------------- */
+  var STORAGE_KEY = "jejupick-lang";
+
+  function setLang(lang, remember) {
+    if (!UI[lang]) lang = "ko";
+    current = lang;
+    Array.prototype.forEach.call(document.querySelectorAll(".langs button"), function (b) {
+      b.setAttribute("aria-selected", b.getAttribute("data-lang") === lang ? "true" : "false");
+    });
+    renderChrome(lang);
+    renderMenu(lang);
+    if (remember) {
+      try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+    }
+  }
+
+  function detectLang() {
+    var saved = null;
+    try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+    if (saved && UI[saved]) return saved;
+    var nav = (navigator.language || "ko").toLowerCase();
+    if (nav.indexOf("ja") === 0) return "ja";
+    if (nav.indexOf("zh") === 0) return "zh";
+    if (nav.indexOf("ko") === 0) return "ko";
+    if (nav.indexOf("en") === 0) return "en";
+    return "ko";
+  }
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest(".langs button") : null;
+    if (btn) {
+      setLang(btn.getAttribute("data-lang"), true);
+      return;
+    }
+    var chip = e.target.closest ? e.target.closest("#cats a") : null;
+    if (chip) {
+      Array.prototype.forEach.call(document.querySelectorAll("#cats a"), function (a) {
+        a.classList.remove("active");
+      });
+      chip.classList.add("active");
+    }
+  });
+
+  setLang(detectLang(), false);
+})();
+</script>
+</body>
+</html>
