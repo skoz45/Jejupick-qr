@@ -9,21 +9,21 @@ GitHub Pages(무료 정적 호스팅)로 서비스되며, 서버나 빌드 과�
 | --- | --- |
 | 서비스 소개 | https://skoz45.github.io/Jejupick-qr/ |
 | 샘플 메뉴판 (한/영/일/중) | https://skoz45.github.io/Jejupick-qr/sample/ |
-| 종달돌담피자 실제 메뉴판 (한/영/일/중) | https://skoz45.github.io/Jejupick-qr/jongdal-doldam-pizza/ |
+| 종달돌담피자 실제 메뉴판 (한/영/일/중/스) | https://skoz45.github.io/Jejupick-qr/jongdal-doldam-pizza/ |
 
 ## 구성
 
 ```
 index.html            서비스 소개 페이지 (히어로 · 기능 · 사용 방법 · 샘플 QR)
 sample/index.html     실제 QR 메뉴판 샘플 (언어 탭 4개, 카테고리 4개, 메뉴 18개)
-jongdal-doldam-pizza/ 종달돌담피자 매장 메뉴판 (언어 4개, 카테고리 7개, 메뉴 58개, 식이·알레르기 필터, img/ 사진 4장)
+jongdal-doldam-pizza/ 종달돌담피자 매장 메뉴판 (언어 5개: 한/영/일/중/스페인어, 카테고리 7개, 메뉴 58개, 피자 추가 옵션 4종, 식이·알레르기 필터, img/ 사진 4장)
 assets/sample-qr.svg  샘플 메뉴판 주소를 담은 QR 코드 (SVG)
 .nojekyll             GitHub Pages에서 Jekyll 처리 없이 파일 그대로 서비스
 ```
 
 ## 샘플 메뉴판의 동작
 
-- 상단 언어 탭(한국어 / English / 日本語 / 中文)을 누르면 메뉴 이름, 설명, 알레르기 태그, 이용 안내가 즉시 바뀝니다. 페이지 이동 없음.
+- 상단 언어 탭(한국어 / English / 日本語 / 中文 / Español)을 누르면 메뉴 이름, 설명, 알레르기 태그, 이용 안내가 즉시 바뀝니다. 페이지 이동 없음. (`sample/`은 한/영/일/중 4개, `jongdal-doldam-pizza/`는 스페인어까지 5개)
 - 첫 방문 시 브라우저 언어를 보고 언어를 고르며, 손님이 고른 언어는 `localStorage`(`jejupick-lang`)에 기억됩니다.
 - 카테고리 칩을 누르면 해당 섹션으로 스크롤되고, 스크롤에 따라 현재 섹션이 자동으로 강조됩니다.
 - 외부 라이브러리·웹폰트·CDN을 쓰지 않습니다. 페이지마다 CSS/JS가 포함된 단일 HTML이라 오프라인에서도 열립니다.

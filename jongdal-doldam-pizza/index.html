@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>종달돌담피자 · 4개 국어 메뉴판 | Jongdal Doldam Pizza</title>
-<meta name="description" content="제주 구좌 종달 종달돌담피자 메뉴판 — 한국어·English·日本語·中文 4개 국어로 피자·사이드·디저트·음료·주류 가격과 알레르기 정보를 확인하세요.">
+<title>종달돌담피자 · 5개 국어 메뉴판 | Jongdal Doldam Pizza</title>
+<meta name="description" content="제주 구좌 종달 종달돌담피자 메뉴판 — 한국어·English·日本語·中文·Español 5개 국어로 피자·사이드·디저트·음료·주류 가격과 알레르기 정보를 확인하세요.">
 <meta name="theme-color" content="#f7f0e6">
 <meta property="og:type" content="restaurant.menu">
-<meta property="og:title" content="종달돌담피자 · 4개 국어 메뉴판">
-<meta property="og:description" content="제주 구좌 종달, 돌담집 화덕피자. 한국어·English·日本語·中文 메뉴판.">
+<meta property="og:title" content="종달돌담피자 · 5개 국어 메뉴판">
+<meta property="og:description" content="제주 구좌 종달, 돌담집 화덕피자. 한국어·English·日本語·中文·Español 메뉴판.">
 <meta property="og:image" content="https://skoz45.github.io/Jejupick-qr/jongdal-doldam-pizza/img/og.jpg">
 <meta property="og:url" content="https://skoz45.github.io/Jejupick-qr/jongdal-doldam-pizza/">
 <link rel="canonical" href="https://skoz45.github.io/Jejupick-qr/jongdal-doldam-pizza/">
@@ -38,9 +38,10 @@
   .brand h1{font-size:15.5px;letter-spacing:-.01em;margin:0;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .brand .open-pill{flex:0 0 auto;font-size:10.5px;font-weight:700;color:#1f4638;background:var(--green-soft);padding:3px 8px;border-radius:999px;letter-spacing:.01em;white-space:nowrap}
 
-  .langs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:9px 0 8px;padding:4px;background:#ece1d2;border-radius:13px}
+  .langs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:9px 0 8px;padding:4px;background:#ece1d2;border-radius:13px}
   .langs button{
-    appearance:none;border:0;background:transparent;font:inherit;font-size:12.5px;font-weight:700;
+    appearance:none;border:0;background:transparent;font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;
+    padding:8px 0;
     color:#6a6055;padding:8px 0;border-radius:10px;cursor:pointer;transition:background .18s,color .18s,box-shadow .18s;
     -webkit-tap-highlight-color:transparent;letter-spacing:.01em;
   }
@@ -155,6 +156,9 @@
   .powered{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--ink2);margin-top:6px}
   .powered .dot{width:5px;height:5px;border-radius:50%;background:var(--accent)}
 
+  @media (max-width:400px){
+    .langs button{font-size:11.5px;letter-spacing:-.01em}
+  }
   @media (min-width:560px){
     .hero h2{font-size:30px}
     .item{padding:15px 17px}
@@ -181,6 +185,7 @@
       <button type="button" role="tab" data-lang="en" aria-selected="false">English</button>
       <button type="button" role="tab" data-lang="ja" aria-selected="false">日本語</button>
       <button type="button" role="tab" data-lang="zh" aria-selected="false">中文</button>
+      <button type="button" role="tab" data-lang="es" aria-selected="false">Español</button>
     </div>
 
     <nav class="cats" id="cats" aria-label="Menu categories"></nav>
@@ -234,6 +239,7 @@
       title: "바다 끝 종달에서, 갓 구운 피자",
       sub: "제주 흑돼지, 전복과 새우, 제주 감자와 고구마를 얹은 피자. 매일 10:30부터 21:30까지, 브레이크 없이 이어서 엽니다.",
       meta: ["매일 10:30 – 21:30", "라스트오더 21:00", "매장 · 포장 · 배달"],
+      docTitle: "5개 국어 메뉴판",
       cap: ["제주 흑돗피자", "새비 생복피자", "종달논길 18, 돌담집", "야자수 마당 홀"],
       filterLabel: "식이 · 알레르기 필터",
       filterNote: "‘고기 없음(Meat-free)’은 고기·해산물을 넣지 않은 메뉴로, 치즈와 유제품은 포함됩니다. 비건(Vegan)이 아닙니다.",
@@ -246,7 +252,7 @@
         ["주소", "제주특별자치도 제주시 구좌읍 종달논길 18 1층"],
         ["전화", "064-784-7709"],
         ["이용", "매장 식사 · 포장 · 배달(배달의민족)"],
-        ["메뉴판 언어", "한국어 · English · 日本語 · 中文 — 위 탭에서 바꿀 수 있습니다"]
+        ["메뉴판 언어", "한국어 · English · 日本語 · 中文 · Español — 위 탭에서 바꿀 수 있습니다"]
       ],
       allergyTitle: "알레르기 안내",
       allergy: "표시된 알레르기 성분은 메뉴별로 안내되어 있습니다. 알레르기가 있으시면 주문 전에 직원에게 꼭 말씀해 주세요. 같은 주방에서 함께 조리하므로 교차 접촉이 있을 수 있습니다.",
@@ -262,6 +268,7 @@
       title: "Stone-oven pizza at the edge of the sea",
       sub: "Jeju black pork, abalone and shrimp, Jeju potato and sweet potato on top. Open daily 10:30–21:30, no break.",
       meta: ["Daily 10:30 – 21:30", "Last order 21:00", "Dine-in · Takeaway · Delivery"],
+      docTitle: "5-language menu",
       cap: ["Jeju Black Pork Pizza", "Shrimp & Abalone Pizza", "18 Jongdal-nongil, stone-walled house", "Palm courtyard hall"],
       filterLabel: "Dietary & allergen filter",
       filterNote: "\u201CMeat-free\u201D means no meat or seafood; cheese and dairy are included. It is not vegan.",
@@ -274,7 +281,7 @@
         ["Address", "1F, 18 Jongdal-nongil, Gujwa-eup, Jeju-si, Jeju-do"],
         ["Phone", "064-784-7709"],
         ["Service", "Dine-in · Takeaway · Delivery (Baemin)"],
-        ["Languages", "한국어 · English · 日本語 · 中文 — switch with the tabs above"]
+        ["Languages", "한국어 · English · 日本語 · 中文 · Español — switch with the tabs above"]
       ],
       allergyTitle: "Allergens",
       allergy: "Allergens are listed under each item. Please tell our staff before ordering if you have an allergy. All dishes are cooked in the same kitchen, so cross-contact is possible.",
@@ -290,6 +297,7 @@
       title: "海の果て、チョンダルで焼きたてピザ",
       sub: "済州黒豚、アワビとエビ、済州産ジャガイモとサツマイモをのせたピザ。毎日10:30〜21:30、休憩なしで営業しています。",
       meta: ["毎日 10:30 – 21:30", "ラストオーダー 21:00", "店内 · テイクアウト · 配達"],
+      docTitle: "5言語メニュー",
       cap: ["済州黒豚ピザ", "エビとアワビのピザ", "チョンダルノンギル18、石垣の家", "ヤシの庭ホール"],
       filterLabel: "食事・アレルギー絞り込み",
       filterNote: "「肉なし（Meat-free）」は肉・海鮮を使わないメニューで、チーズ・乳製品は含みます。ヴィーガンではありません。",
@@ -302,7 +310,7 @@
         ["住所", "済州特別自治道 済州市 旧左邑 チョンダルノンギル18 1階"],
         ["電話", "064-784-7709"],
         ["ご利用", "店内飲食 · テイクアウト · 配達（ペダルミンジョク）"],
-        ["メニュー言語", "한국어 · English · 日本語 · 中文 — 上のタブで切り替え"]
+        ["メニュー言語", "한국어 · English · 日本語 · 中文 · Español — 上のタブで切り替え"]
       ],
       allergyTitle: "アレルギー情報",
       allergy: "アレルゲンは各メニューに表示しています。アレルギーのある方はご注文前にスタッフへお伝えください。同じ厨房で調理しているため、交差接触の可能性があります。",
@@ -318,6 +326,7 @@
       title: "海边尽头钟达，现烤披萨",
       sub: "济州黑猪、鲍鱼与鲜虾、济州土豆与红薯铺满饼底。每天10:30–21:30营业，无午休。",
       meta: ["每天 10:30 – 21:30", "最后点单 21:00", "堂食 · 打包 · 配送"],
+      docTitle: "5语种菜单",
       cap: ["济州黑猪披萨", "鲜虾鲍鱼披萨", "钟达论路18号，石墙小院", "椰林庭院大厅"],
       filterLabel: "饮食 · 过敏筛选",
       filterNote: "“无肉（Meat-free）”指不含肉类和海鲜，但含芝士与乳制品，并非纯素（Vegan）。",
@@ -330,7 +339,7 @@
         ["地址", "济州特别自治道 济州市 旧左邑 钟达论路18 1层"],
         ["电话", "064-784-7709"],
         ["服务", "堂食 · 打包 · 配送（Baemin）"],
-        ["菜单语言", "한국어 · English · 日本語 · 中文 — 可用上方标签切换"]
+        ["菜单语言", "한국어 · English · 日本語 · 中文 · Español — 可用上方标签切换"]
       ],
       allergyTitle: "过敏提示",
       allergy: "每道菜均标注过敏原。如有过敏，请在点单前告知店员。所有菜品在同一厨房制作，可能存在交叉接触。",
@@ -338,88 +347,121 @@
       directions: "位置 · 导航",
       foot: "价格为堂食价格，外卖平台价格可能不同。",
       powered: "Powered by 济州匹克 AI"
+    },
+    es: {
+      store: "Jongdal Doldam Pizza",
+      pill: "10:30 – 21:30",
+      kicker: "Jongdal · Gujwa, Jeju",
+      title: "Pizza recién horneada en el fin del mar",
+      sub: "Pizza con cerdo negro de Jeju, abulón y camarón, patata y batata de Jeju. Abierto todos los días de 10:30 a 21:30, sin cierre al mediodía.",
+      meta: ["Todos los días 10:30 – 21:30", "Último pedido 21:00", "En el local · Para llevar · A domicilio"],
+      docTitle: "Menú en 5 idiomas",
+      cap: ["Pizza de cerdo negro de Jeju", "Pizza de camarón y abulón", "18 Jongdal-nongil, casa de muros de piedra", "Salón del patio con palmeras"],
+      filterLabel: "Filtro de dieta y alérgenos",
+      filterNote: "«Sin carne» (Meat-free) significa sin carne ni marisco; incluye queso y lácteos. No es vegano.",
+      countOne: "{n} platos",
+      pzOptTitle: "Extras para la pizza",
+      pzOptNotice: "Disponibles en todas las pizzas",
+      infoTitle: "Información útil",
+      rows: [
+        ["Horario", "Todos los días 10:30 – 21:30 (último pedido 21:00, sin cierre)"],
+        ["Dirección", "1.º piso, 18 Jongdal-nongil, Gujwa-eup, Jeju-si, Jeju-do"],
+        ["Teléfono", "064-784-7709"],
+        ["Servicio", "En el local · Para llevar · A domicilio (Baemin)"],
+        ["Idiomas del menú", "한국어 · English · 日本語 · 中文 · Español — cambie con las pestañas de arriba"]
+      ],
+      allergyTitle: "Alérgenos",
+      allergy: "Los alérgenos aparecen en cada plato. Si tiene alguna alergia, dígaselo al personal antes de pedir. Todos los platos se cocinan en la misma cocina, por lo que puede haber contacto cruzado.",
+      review: "Escribir una reseña en Google",
+      directions: "Ubicación y cómo llegar",
+      foot: "Los precios son para consumo en el local; en las apps de reparto pueden variar.",
+      powered: "Powered by Jejupick AI"
     }
   };
 
   /* ================= labels ================= */
   var FILTERS = [
-    { id: "all",     label: { ko: "전체", en: "All", ja: "すべて", zh: "全部" } },
-    { id: "nopork",  label: { ko: "돼지고기 없음", en: "No Pork", ja: "豚肉なし", zh: "无猪肉" } },
-    { id: "meatfree",label: { ko: "고기 없음", en: "Meat-free", ja: "肉なし", zh: "无肉" } },
-    { id: "seafood", label: { ko: "해산물", en: "Seafood", ja: "海鮮", zh: "海鲜" } },
-    { id: "spicy",   label: { ko: "매운맛", en: "Spicy", ja: "辛口", zh: "辣" } }
+    { id: "all",     label: { ko: "전체", en: "All", ja: "すべて", zh: "全部", es: "Todo" } },
+    { id: "nopork",  label: { ko: "돼지고기 없음", en: "No Pork", ja: "豚肉なし", zh: "无猪肉", es: "Sin cerdo" } },
+    { id: "meatfree",label: { ko: "고기 없음", en: "Meat-free", ja: "肉なし", zh: "无肉", es: "Sin carne" } },
+    { id: "seafood", label: { ko: "해산물", en: "Seafood", ja: "海鮮", zh: "海鲜", es: "Marisco" } },
+    { id: "spicy",   label: { ko: "매운맛", en: "Spicy", ja: "辛口", zh: "辣", es: "Picante" } }
   ];
 
   var TAGS = {
-    nopork:   { ko: "돼지고기 없음", en: "No Pork", ja: "豚肉なし", zh: "无猪肉" },
-    meatfree: { ko: "고기 없음", en: "Meat-free", ja: "肉なし", zh: "无肉" },
-    cheese:   { ko: "치즈 포함", en: "Contains Cheese", ja: "チーズ入り", zh: "含芝士" },
-    seafood:  { ko: "해산물", en: "Seafood", ja: "海鮮", zh: "海鲜" },
-    spicy:    { ko: "매운맛", en: "Spicy", ja: "辛口", zh: "辣" },
-    alc:      { ko: "19세 이상", en: "19+", ja: "19歳以上", zh: "19岁以上" }
+    nopork:   { ko: "돼지고기 없음", en: "No Pork", ja: "豚肉なし", zh: "无猪肉", es: "Sin cerdo" },
+    meatfree: { ko: "고기 없음", en: "Meat-free", ja: "肉なし", zh: "无肉", es: "Sin carne" },
+    cheese:   { ko: "치즈 포함", en: "Contains Cheese", ja: "チーズ入り", zh: "含芝士", es: "Con queso" },
+    seafood:  { ko: "해산물", en: "Seafood", ja: "海鮮", zh: "海鲜", es: "Marisco" },
+    spicy:    { ko: "매운맛", en: "Spicy", ja: "辛口", zh: "辣", es: "Picante" },
+    alc:      { ko: "19세 이상", en: "19+", ja: "19歳以上", zh: "19岁以上", es: "Mayores de 19" }
   };
 
   var ALLER = {
-    pork:      { ko: "돼지고기", en: "Pork", ja: "豚肉", zh: "猪肉" },
-    chicken:   { ko: "닭고기", en: "Chicken", ja: "鶏肉", zh: "鸡肉" },
-    dairy:     { ko: "유제품", en: "Dairy", ja: "乳製品", zh: "乳制品" },
-    wheat:     { ko: "밀", en: "Wheat", ja: "小麦", zh: "小麦" },
-    egg:       { ko: "달걀", en: "Egg", ja: "卵", zh: "鸡蛋" },
-    soy:       { ko: "대두", en: "Soy", ja: "大豆", zh: "大豆" },
-    fish:      { ko: "어류", en: "Fish", ja: "魚", zh: "鱼类" },
-    shrimp:    { ko: "새우", en: "Shrimp", ja: "エビ", zh: "虾" },
-    shellfish: { ko: "전복·조개류", en: "Abalone/Shellfish", ja: "アワビ・貝類", zh: "鲍鱼/贝类" },
-    mustard:   { ko: "겨자", en: "Mustard", ja: "マスタード", zh: "芥末" },
-    squid:     { ko: "오징어", en: "Squid", ja: "イカ", zh: "鱿鱼" }
+    pork:      { ko: "돼지고기", en: "Pork", ja: "豚肉", zh: "猪肉", es: "Cerdo" },
+    chicken:   { ko: "닭고기", en: "Chicken", ja: "鶏肉", zh: "鸡肉", es: "Pollo" },
+    dairy:     { ko: "유제품", en: "Dairy", ja: "乳製品", zh: "乳制品", es: "Lácteos" },
+    wheat:     { ko: "밀", en: "Wheat", ja: "小麦", zh: "小麦", es: "Trigo" },
+    egg:       { ko: "달걀", en: "Egg", ja: "卵", zh: "鸡蛋", es: "Huevo" },
+    soy:       { ko: "대두", en: "Soy", ja: "大豆", zh: "大豆", es: "Soja" },
+    fish:      { ko: "어류", en: "Fish", ja: "魚", zh: "鱼类", es: "Pescado" },
+    shrimp:    { ko: "새우", en: "Shrimp", ja: "エビ", zh: "虾", es: "Camarón" },
+    shellfish: { ko: "전복·조개류", en: "Abalone/Shellfish", ja: "アワビ・貝類", zh: "鲍鱼/贝类", es: "Abulón/Marisco" },
+    mustard:   { ko: "겨자", en: "Mustard", ja: "マスタード", zh: "芥末", es: "Mostaza" },
+    squid:     { ko: "오징어", en: "Squid", ja: "イカ", zh: "鱿鱼", es: "Calamar" }
   };
 
-  var BADGE = { sig: { ko: "대표", en: "SIGNATURE", ja: "名物", zh: "招牌" } };
+  var BADGE = { sig: { ko: "대표", en: "SIGNATURE", ja: "名物", zh: "招牌", es: "ESPECIALIDAD" } };
 
   /* ================= pizza add-on options ================= */
   var PIZZA_OPTIONS = [
     { icon: "🧀", price: 4500, aller: ["dairy"],
-      name: { ko: "점보 치즈 크러스트", en: "Jumbo Cheese Crust", ja: "ジャンボチーズクラスト", zh: "特大芝士卷边" },
+      name: { ko: "점보 치즈 크러스트", en: "Jumbo Cheese Crust", ja: "ジャンボチーズクラスト", zh: "特大芝士卷边", es: "Borde de queso jumbo" },
       desc: {
         ko: "피자 도우 끝 엣지에 치즈 추가",
         en: "Cheese added along the crust edge",
         ja: "ピザ生地の端（エッジ）にチーズを追加",
-        zh: "在披萨饼边边缘加入芝士"
+        zh: "在披萨饼边边缘加入芝士",
+        es: "Queso añadido en el borde de la masa"
       } },
     { icon: "🍠", price: 4500, aller: ["dairy"],
-      name: { ko: "고구마 크러스트", en: "Sweet Potato Crust", ja: "サツマイモクラスト", zh: "红薯卷边" },
+      name: { ko: "고구마 크러스트", en: "Sweet Potato Crust", ja: "サツマイモクラスト", zh: "红薯卷边", es: "Borde de batata" },
       desc: {
         ko: "피자 도우 끝 엣지에 고구마 무스 추가",
         en: "Sweet potato mousse added along the crust edge",
         ja: "ピザ生地の端（エッジ）にサツマイモムースを追加",
-        zh: "在披萨饼边边缘加入红薯泥"
+        zh: "在披萨饼边边缘加入红薯泥",
+        es: "Crema de batata añadida en el borde de la masa"
       } },
     { icon: "✨", price: 6500, aller: ["dairy"],
-      name: { ko: "리치골드", en: "Rich Gold Crust", ja: "リッチゴールドクラスト", zh: "黄金双拼卷边" },
+      name: { ko: "리치골드", en: "Rich Gold Crust", ja: "リッチゴールドクラスト", zh: "黄金双拼卷边", es: "Rich Gold (borde doble)" },
       desc: {
         ko: "점보 치즈 크러스트 + 고구마 크러스트 함께 추가",
         en: "Jumbo Cheese Crust + Sweet Potato Crust, together",
         ja: "ジャンボチーズクラスト＋サツマイモクラストを一緒に追加",
-        zh: "同时加入特大芝士卷边和红薯卷边"
+        zh: "同时加入特大芝士卷边和红薯卷边",
+        es: "Borde de queso jumbo + borde de batata en la misma pizza"
       } },
     { icon: "➕", price: 4000, aller: ["dairy"],
-      name: { ko: "토핑 치즈 추가 (모짜렐라 100g)", en: "Extra Mozzarella Topping · 100g", ja: "トッピングチーズ追加（モッツァレラ 100g）", zh: "加选芝士配料（马苏里拉 100g）" },
+      name: { ko: "토핑 치즈 추가 (모짜렐라 100g)", en: "Extra Mozzarella Topping · 100g", ja: "トッピングチーズ追加（モッツァレラ 100g）", zh: "加选芝士配料（马苏里拉 100g）", es: "Queso extra (mozzarella 100 g)" },
       desc: {
         ko: "제조 시 위 토핑 모짜렐라 치즈 추가",
         en: "Extra mozzarella added on top when made (100g)",
         ja: "製造時にトッピング用モッツァレラチーズを追加",
-        zh: "制作时在表面加选马苏里拉芝士"
+        zh: "制作时在表面加选马苏里拉芝士",
+        es: "Mozzarella extra por encima, añadida al prepararla (100 g)"
       } }
   ];
 
   /* ================= categories ================= */
   var CATS = [
-    { id: "pizza",    icon: "🍕", name: { ko: "피자", en: "Pizza", ja: "ピザ", zh: "披萨" } },
-    { id: "side",     icon: "🍗", name: { ko: "사이드", en: "Sides", ja: "サイド", zh: "小食" } },
-    { id: "dessert",  icon: "🍰", name: { ko: "디저트", en: "Dessert", ja: "デザート", zh: "甜点" } },
-    { id: "drink",    icon: "🥤", name: { ko: "음료", en: "Drinks", ja: "飲み物", zh: "饮料" } },
-    { id: "shake",    icon: "🥭", name: { ko: "쉐이크 & 에이드", en: "Shakes & Ades", ja: "シェイク＆エード", zh: "奶昔 · 气泡饮" } },
-    { id: "alcohol",  icon: "🍶", name: { ko: "주류", en: "Alcohol", ja: "アルコール", zh: "酒类" } },
-    { id: "extra",    icon: "🥫", name: { ko: "포장 시 추가", en: "Takeaway Extras", ja: "持ち帰り追加", zh: "打包加购" } }
+    { id: "pizza",    icon: "🍕", name: { ko: "피자", en: "Pizza", ja: "ピザ", zh: "披萨", es: "Pizza" } },
+    { id: "side",     icon: "🍗", name: { ko: "사이드", en: "Sides", ja: "サイド", zh: "小食", es: "Acompañamientos" } },
+    { id: "dessert",  icon: "🍰", name: { ko: "디저트", en: "Dessert", ja: "デザート", zh: "甜点", es: "Postres" } },
+    { id: "drink",    icon: "🥤", name: { ko: "음료", en: "Drinks", ja: "飲み物", zh: "饮料", es: "Bebidas" } },
+    { id: "shake",    icon: "🥭", name: { ko: "쉐이크 & 에이드", en: "Shakes & Ades", ja: "シェイク＆エード", zh: "奶昔 · 气泡饮", es: "Batidos y refrescos" } },
+    { id: "alcohol",  icon: "🍶", name: { ko: "주류", en: "Alcohol", ja: "アルコール", zh: "酒类", es: "Alcohol" } },
+    { id: "extra",    icon: "🥫", name: { ko: "포장 시 추가", en: "Takeaway Extras", ja: "持ち帰り追加", zh: "打包加购", es: "Extras para llevar" } }
   ];
 
   /* ================= menu ================= */
@@ -430,328 +472,356 @@
     /* --- pizza --- */
     { cat: "pizza", badge: "sig", pork: 1, cheese: 1, seafood: 0, spicy: 0,
       prices: pair(26900, 32900), aller: ["pork", "dairy", "wheat", "soy"],
-      name: { ko: "제주 흑돗피자", en: "Jeju Black Pork Pizza", ja: "済州黒豚ピザ", zh: "济州黑猪披萨" },
+      name: { ko: "제주 흑돗피자", en: "Jeju Black Pork Pizza", ja: "済州黒豚ピザ", zh: "济州黑猪披萨", es: "Pizza de cerdo negro de Jeju" },
       desc: {
         ko: "흑돼지 불고기와 양파·피망·버섯·치즈를 올린 대표 피자.",
         en: "Our signature: Jeju black pork bulgogi with onion, green pepper, mushroom and cheese.",
         ja: "済州黒豚のプルコギに玉ねぎ・ピーマン・マッシュルーム・チーズをのせた看板ピザ。",
-        zh: "招牌披萨：济州黑猪肉烤肉，配洋葱、青椒、蘑菇与芝士。"
+        zh: "招牌披萨：济州黑猪肉烤肉，配洋葱、青椒、蘑菇与芝士。",
+        es: "Nuestra especialidad: bulgogi de cerdo negro de Jeju con cebolla, pimiento verde, champiñón y queso."
       } },
     { cat: "pizza", badge: "sig", pork: 0, cheese: 1, seafood: 1, spicy: 0,
       prices: pair(29900, 35900), tags: ["seafood", "cheese"], aller: ["shrimp", "shellfish", "dairy", "wheat"],
-      name: { ko: "새비 생복피자", en: "Shrimp & Abalone Pizza", ja: "エビとアワビのピザ", zh: "鲜虾鲍鱼披萨" },
+      name: { ko: "새비 생복피자", en: "Shrimp & Abalone Pizza", ja: "エビとアワビのピザ", zh: "鲜虾鲍鱼披萨", es: "Pizza de camarón y abulón" },
       desc: {
         ko: "‘새비’는 제주 말로 새우, ‘생복’은 전복. 새우와 전복에 양파·피망·버섯·블랙올리브·치즈를 올렸습니다.",
         en: "Saebi is Jeju dialect for shrimp and saengbok for abalone. Shrimp and abalone with onion, green pepper, mushroom, black olive and cheese.",
         ja: "「セビ」は済州の方言でエビ、「センボク」はアワビ。エビとアワビに玉ねぎ・ピーマン・マッシュルーム・ブラックオリーブ・チーズをのせています。",
-        zh: "「새비」是济州方言的虾，「생복」是鲍鱼。鲜虾与鲍鱼，配洋葱、青椒、蘑菇、黑橄榄与芝士。"
+        zh: "「새비」是济州方言的虾，「생복」是鲍鱼。鲜虾与鲍鱼，配洋葱、青椒、蘑菇、黑橄榄与芝士。",
+        es: "«Saebi» es camarón en dialecto de Jeju y «saengbok» es abulón. Camarón y abulón con cebolla, pimiento verde, champiñón, aceituna negra y queso."
       } },
     { cat: "pizza", pork: 1, cheese: 1, seafood: 0, spicy: 0,
       prices: pair(24900, 30900), tags: [], aller: ["pork", "dairy", "wheat", "soy"],
-      name: { ko: "골고루 흔딱피자", en: "Ham & Sausage Pizza", ja: "ハムとソーセージのピザ", zh: "火腿香肠披萨" },
+      name: { ko: "골고루 흔딱피자", en: "Ham & Sausage Pizza", ja: "ハムとソーセージのピザ", zh: "火腿香肠披萨", es: "Pizza de jamón y salchicha" },
       desc: {
         ko: "햄과 소시지에 옥수수콘·블랙올리브·피망·버섯·치즈. ‘흔딱’은 제주 말로 듬뿍.",
         en: "Ham and sausage with sweet corn, black olive, green pepper, mushroom and cheese. Heunddik means 'generous' in Jeju dialect.",
         ja: "ハムとソーセージにコーン・ブラックオリーブ・ピーマン・マッシュルーム・チーズ。「フンティク」は済州の方言で「たっぷり」。",
-        zh: "火腿与香肠，配玉米粒、黑橄榄、青椒、蘑菇与芝士。"
+        zh: "火腿与香肠，配玉米粒、黑橄榄、青椒、蘑菇与芝士。",
+        es: "Jamón y salchicha con maíz dulce, aceituna negra, pimiento verde, champiñón y queso. «Heunddik» significa «abundante» en dialecto de Jeju."
       } },
     { cat: "pizza", pork: 1, cheese: 1, seafood: 0, spicy: 0,
       prices: pair(24900, 30900), tags: [], aller: ["pork", "dairy", "wheat", "soy"],
-      name: { ko: "돌담감저 베이컨피자", en: "Sweet Potato Bacon Pizza", ja: "サツマイモとベーコンのピザ", zh: "红薯培根披萨" },
+      name: { ko: "돌담감저 베이컨피자", en: "Sweet Potato Bacon Pizza", ja: "サツマイモとベーコンのピザ", zh: "红薯培根披萨", es: "Pizza de batata y bacon" },
       desc: {
         ko: "‘감저’는 제주 말로 고구마. 고구마와 베이컨에 피망·양파·버섯·옥수수콘을 올렸습니다(블랙올리브 없음).",
         en: "Gamjeo is Jeju dialect for sweet potato. Sweet potato and bacon with green pepper, onion, mushroom and sweet corn (no black olive).",
         ja: "「カムジョ」は済州の方言でサツマイモ。サツマイモとベーコンにピーマン・玉ねぎ・マッシュルーム・コーンをのせています（ブラックオリーブなし）。",
-        zh: "「감저」是济州方言的红薯。红薯与培根，配青椒、洋葱、蘑菇与玉米粒（不含黑橄榄）。"
+        zh: "「감저」是济州方言的红薯。红薯与培根，配青椒、洋葱、蘑菇与玉米粒（不含黑橄榄）。",
+        es: "«Gamjeo» es batata en dialecto de Jeju. Batata y bacon con pimiento verde, cebolla, champiñón y maíz dulce (sin aceituna negra)."
       } },
     { cat: "pizza", pork: 1, cheese: 1, seafood: 0, spicy: 0,
       prices: pair(24900, 30900), tags: [], aller: ["pork", "dairy", "wheat", "soy"],
-      name: { ko: "지슬 베이컨피자", en: "Potato Bacon Pizza", ja: "ジャガイモとベーコンのピザ", zh: "土豆培根披萨" },
+      name: { ko: "지슬 베이컨피자", en: "Potato Bacon Pizza", ja: "ジャガイモとベーコンのピザ", zh: "土豆培根披萨", es: "Pizza de patata y bacon" },
       desc: {
         ko: "‘지슬’은 제주 말로 감자. 감자와 베이컨에 피망·양파·버섯·블랙올리브·옥수수콘을 올렸습니다.",
         en: "Jiseul is Jeju dialect for potato. Potato and bacon with green pepper, onion, mushroom, black olive and sweet corn.",
         ja: "「ジスル」は済州の方言でジャガイモ。ジャガイモとベーコンにピーマン・玉ねぎ・マッシュルーム・ブラックオリーブ・コーンをのせています。",
-        zh: "「지슬」是济州方言的土豆。土豆与培根，配青椒、洋葱、蘑菇、黑橄榄与玉米粒。"
+        zh: "「지슬」是济州方言的土豆。土豆与培根，配青椒、洋葱、蘑菇、黑橄榄与玉米粒。",
+        es: "«Jiseul» es patata en dialecto de Jeju. Patata y bacon con pimiento verde, cebolla, champiñón, aceituna negra y maíz dulce."
       } },
     { cat: "pizza", pork: 1, cheese: 1, seafood: 0, spicy: 0,
       prices: pair(24900, 30900), tags: ["cheese"], aller: ["pork", "dairy", "wheat"],
-      name: { ko: "페파로니피자", en: "Pepperoni Pizza", ja: "ペペロニピザ", zh: "意式辣香肠披萨" },
+      name: { ko: "페파로니피자", en: "Pepperoni Pizza", ja: "ペペロニピザ", zh: "意式辣香肠披萨", es: "Pizza de pepperoni" },
       desc: {
         ko: "페파로니와 치즈. 심플하게 즐기는 기본 피자.",
         en: "Pepperoni and cheese — the simple classic.",
         ja: "ペペロニとチーズ。シンプルに楽しむ定番ピザ。",
-        zh: "意式辣香肠配芝士，简单经典。"
+        zh: "意式辣香肠配芝士，简单经典。",
+        es: "Pepperoni y queso: el clásico sencillo."
       } },
     { cat: "pizza", pork: 0, cheese: 1, seafood: 0, spicy: 0,
       prices: pair(22900, 28900), tags: ["nopork", "meatfree", "cheese"], aller: ["dairy", "wheat"],
-      name: { ko: "치즈하영피자", en: "Extra Cheese Pizza", ja: "チーズたっぷりピザ", zh: "芝士满满披萨" },
+      name: { ko: "치즈하영피자", en: "Extra Cheese Pizza", ja: "チーズたっぷりピザ", zh: "芝士满满披萨", es: "Pizza extra de queso" },
       desc: {
         ko: "모짜렐라와 체다 치즈를 듬뿍. ‘하영’은 제주 말로 많이. 고기 없음·돼지고기 없음 메뉴입니다.",
         en: "Plenty of mozzarella and cheddar. Hayeong means 'lots' in Jeju dialect. Meat-free, no pork.",
         ja: "モッツァレラとチェダーをたっぷり。「ハヨン」は済州の方言で「たくさん」。肉なし・豚肉なしメニューです。",
-        zh: "马苏里拉与切达芝士加倍。「하영」是济州方言“很多”。无肉、无猪肉。"
+        zh: "马苏里拉与切达芝士加倍。「하영」是济州方言“很多”。无肉、无猪肉。",
+        es: "Mozzarella y cheddar en abundancia. «Hayeong» significa «mucho» en dialecto de Jeju. Sin carne, sin cerdo."
       } },
     { cat: "pizza", pork: 0, cheese: 1, seafood: 0, spicy: 0,
       prices: pair(22900, 28900), tags: ["nopork", "meatfree", "cheese"], aller: ["dairy", "wheat"],
-      name: { ko: "고르곤하영피자", en: "Gorgonzola Cheese Pizza", ja: "ゴルゴンゾーラチーズピザ", zh: "戈贡佐拉芝士披萨" },
+      name: { ko: "고르곤하영피자", en: "Gorgonzola Cheese Pizza", ja: "ゴルゴンゾーラチーズピザ", zh: "戈贡佐拉芝士披萨", es: "Pizza de queso gorgonzola" },
       desc: {
         ko: "고르곤졸라 치즈에 치즈를 더하고 꿀을 곁들여 드세요. 고기 없음·돼지고기 없음 메뉴입니다.",
         en: "Gorgonzola with extra cheese — drizzle the honey served alongside. Meat-free, no pork.",
         ja: "ゴルゴンゾーラにチーズを重ね、はちみつを添えて。肉なし・豚肉なしメニューです。",
-        zh: "戈贡佐拉芝士再加芝士，佐蜂蜜食用。无肉、无猪肉。"
+        zh: "戈贡佐拉芝士再加芝士，佐蜂蜜食用。无肉、无猪肉。",
+        es: "Gorgonzola con queso extra: añada la miel que la acompaña. Sin carne, sin cerdo."
       } },
     { cat: "pizza", pork: 0, cheese: 1, seafood: 0, spicy: 0,
       prices: pair(24900, 30900), tags: ["nopork", "meatfree", "cheese"], aller: ["dairy", "wheat"],
-      name: { ko: "망고하영 파인애플피자", en: "Mango Pineapple Pizza", ja: "マンゴーパイナップルピザ", zh: "芒果菠萝披萨" },
+      name: { ko: "망고하영 파인애플피자", en: "Mango Pineapple Pizza", ja: "マンゴーパイナップルピザ", zh: "芒果菠萝披萨", es: "Pizza de mango y piña" },
       desc: {
         ko: "망고와 파인애플, 치즈 세 가지만 올렸습니다. 햄·베이컨·야채는 넣지 않은 담백하고 달콤한 피자.",
         en: "Just three toppings: mango, pineapple and cheese. No ham, bacon or vegetables — light and sweet.",
         ja: "マンゴー・パイナップル・チーズの3つだけ。ハム・ベーコン・野菜は使わない、あっさり甘いピザ。",
-        zh: "只有芒果、菠萝与芝士三样。不加火腿、培根和蔬菜，清爽香甜。"
+        zh: "只有芒果、菠萝与芝士三样。不加火腿、培根和蔬菜，清爽香甜。",
+        es: "Solo tres ingredientes: mango, piña y queso. Sin jamón, bacon ni verduras: ligera y dulce."
       } },
     { cat: "pizza", pork: 0, cheese: 1, seafood: 0, spicy: 0,
       prices: pair(25900, 31900), tags: ["cheese"], aller: [],
-      name: { ko: "반반피자", en: "Half & Half Pizza", ja: "ハーフ＆ハーフピザ", zh: "半半披萨" },
+      name: { ko: "반반피자", en: "Half & Half Pizza", ja: "ハーフ＆ハーフピザ", zh: "半半披萨", es: "Pizza mitad y mitad" },
       desc: {
         ko: "두 가지 맛을 반반씩. 원하는 피자 두 가지를 골라 주세요(R·L 동일 가격).",
         en: "Two flavours in one pizza — pick any two (same price for R and L).",
         ja: "2つの味を半分ずつ。お好きなピザを2種類お選びください（R・L同価格）。",
-        zh: "两种口味各一半，任选两款披萨（R・L同价）。"
+        zh: "两种口味各一半，任选两款披萨（R・L同价）。",
+        es: "Dos sabores en una pizza: elija dos (mismo precio en R y L)."
       } },
 
     /* --- side --- */
     { cat: "side", pork: 0, cheese: 1, seafood: 0, spicy: 0,
       prices: one(11900), tags: ["cheese"], aller: ["dairy", "wheat", "soy"],
-      name: { ko: "오븐치즈김치볶음밥", en: "Oven-baked Cheese Kimchi Fried Rice", ja: "チーズキムチチャーハン（オーブン焼き）", zh: "芝士泡菜炒饭（烤）" },
+      name: { ko: "오븐치즈김치볶음밥", en: "Oven-baked Cheese Kimchi Fried Rice", ja: "チーズキムチチャーハン（オーブン焼き）", zh: "芝士泡菜炒饭（烤）", es: "Arroz frito con kimchi y queso al horno" },
       desc: {
         ko: "김치볶음밥에 치즈를 올려 오븐에 구워 냅니다.",
         en: "Kimchi fried rice topped with cheese and baked in the oven.",
         ja: "キムチチャーハンにチーズをのせてオーブンで焼き上げました。",
-        zh: "泡菜炒饭铺上芝士，烤箱烤制。"
+        zh: "泡菜炒饭铺上芝士，烤箱烤制。",
+        es: "Arroz frito con kimchi cubierto de queso y horneado."
       } },
     { cat: "side", pork: 0, cheese: 0, seafood: 1, spicy: 1,
       prices: one(15000), tags: ["seafood", "spicy"], aller: ["fish", "wheat", "soy"],
-      name: { ko: "국물떡볶이", en: "Tteokbokki in Broth", ja: "スープトッポッキ", zh: "汤炒年糕" },
+      name: { ko: "국물떡볶이", en: "Tteokbokki in Broth", ja: "スープトッポッキ", zh: "汤炒年糕", es: "Tteokbokki en caldo" },
       desc: {
         ko: "떡과 어묵을 고추장 양념 국물에 끓였습니다. 고기는 넣지 않았고 어묵(어류)이 들어갑니다.",
         en: "Rice cakes and fish cake simmered in a gochujang broth. No meat; contains fish cake (fish).",
         ja: "トックと練り物をコチュジャン味のスープで煮込みました。肉は使いませんが練り物（魚）が入ります。",
-        zh: "年糕与鱼饼用辣椒酱汤底炖煮。不放肉，但含鱼饼（鱼类）。"
+        zh: "年糕与鱼饼用辣椒酱汤底炖煮。不放肉，但含鱼饼（鱼类）。",
+        es: "Pastelitos de arroz y pastel de pescado cocidos en caldo con gochujang. Sin carne; lleva pastel de pescado (pescado)."
       } },
     { cat: "side", pork: 1, cheese: 1, seafood: 0, spicy: 0,
       prices: one(10900), tags: ["cheese"], aller: ["pork", "dairy", "wheat"],
-      name: { ko: "흑돗오븐스파게티", en: "Black Pork Oven Spaghetti", ja: "黒豚オーブンスパゲッティ", zh: "黑猪焗意面" },
+      name: { ko: "흑돗오븐스파게티", en: "Black Pork Oven Spaghetti", ja: "黒豚オーブンスパゲッティ", zh: "黑猪焗意面", es: "Espagueti al horno con cerdo negro" },
       desc: {
         ko: "흑돼지와 치즈를 올려 오븐에 구운 스파게티.",
         en: "Spaghetti baked with Jeju black pork and cheese.",
         ja: "済州黒豚とチーズをのせてオーブンで焼いたスパゲッティ。",
-        zh: "济州黑猪与芝士焗意面。"
+        zh: "济州黑猪与芝士焗意面。",
+        es: "Espagueti horneado con cerdo negro de Jeju y queso."
       } },
     { cat: "side", pork: 0, cheese: 1, seafood: 0, spicy: 0,
       prices: one(8900), tags: ["nopork", "meatfree", "cheese"], aller: ["dairy", "wheat"],
-      name: { ko: "치즈오븐스파게티", en: "Cheese Oven Spaghetti", ja: "チーズオーブンスパゲッティ", zh: "芝士焗意面" },
+      name: { ko: "치즈오븐스파게티", en: "Cheese Oven Spaghetti", ja: "チーズオーブンスパゲッティ", zh: "芝士焗意面", es: "Espagueti al horno con queso" },
       desc: {
         ko: "치즈·피망·양파·블랙올리브·옥수수콘. 고기와 햄은 넣지 않았습니다.",
         en: "Cheese, green pepper, onion, black olive and sweet corn. No meat, no ham.",
         ja: "チーズ・ピーマン・玉ねぎ・ブラックオリーブ・コーン。肉・ハムは使いません。",
-        zh: "芝士、青椒、洋葱、黑橄榄与玉米粒。不含肉和火腿。"
+        zh: "芝士、青椒、洋葱、黑橄榄与玉米粒。不含肉和火腿。",
+        es: "Queso, pimiento verde, cebolla, aceituna negra y maíz dulce. Sin carne ni jamón."
       } },
     { cat: "side", pork: 0, cheese: 0, seafood: 0, spicy: 0, chicken: 1,
       prices: [ { sz: "1P", price: 4900 }, { sz: "2P", price: 9500 } ], tags: [], aller: ["chicken", "wheat"],
-      name: { ko: "점보닭다리", en: "Jumbo Chicken Leg", ja: "ジャンボ鶏もも", zh: "巨无霸鸡腿" },
+      name: { ko: "점보닭다리", en: "Jumbo Chicken Leg", ja: "ジャンボ鶏もも", zh: "巨无霸鸡腿", es: "Muslo de pollo jumbo" },
       desc: {
         ko: "오븐에 구운 큼직한 닭다리. 1P 또는 2P로 주문하세요.",
         en: "A large oven-roasted chicken leg. Order 1 or 2 pieces.",
         ja: "オーブンで焼いた大ぶりの鶏もも。1Pまたは2Pでご注文ください。",
-        zh: "烤箱烤制的大鸡腿，可选1只或2只。"
+        zh: "烤箱烤制的大鸡腿，可选1只或2只。",
+        es: "Un muslo de pollo grande asado al horno. Pida 1 o 2 piezas."
       } },
     { cat: "side", pork: 0, cheese: 0, seafood: 0, spicy: 0, chicken: 1,
       prices: [ { sz: "5P", price: 6900 }, { sz: "10P", price: 11900 } ], tags: [], aller: ["chicken", "wheat"],
-      name: { ko: "윙봉", en: "Chicken Wings", ja: "手羽先", zh: "鸡翅" },
+      name: { ko: "윙봉", en: "Chicken Wings", ja: "手羽先", zh: "鸡翅", es: "Alitas de pollo" },
       desc: {
         ko: "겉은 바삭하게 구운 윙봉. 5P 또는 10P로 주문하세요.",
         en: "Crisp-baked chicken wings, 5 or 10 pieces.",
         ja: "外はカリッと焼き上げた手羽先。5Pまたは10Pで。",
-        zh: "烤得外皮酥脆的鸡翅，可选5只或10只。"
+        zh: "烤得外皮酥脆的鸡翅，可选5只或10只。",
+        es: "Alitas horneadas y crujientes, 5 o 10 piezas."
       } },
     { cat: "side", pork: 1, cheese: 0, seafood: 0, spicy: 0,
       prices: one(6900), tags: [], aller: ["pork", "dairy", "wheat"],
-      name: { ko: "소세지 3P", en: "Sausage 3 pcs", ja: "ソーセージ 3本", zh: "香肠 3根" },
+      name: { ko: "소세지 3P", en: "Sausage 3 pcs", ja: "ソーセージ 3本", zh: "香肠 3根", es: "Salchicha (3 uds.)" },
       desc: {
         ko: "구워 낸 소세지 3개.",
         en: "Three grilled sausages.",
         ja: "焼きソーセージ3本。",
-        zh: "烤香肠3根。"
+        zh: "烤香肠3根。",
+        es: "Tres salchichas a la plancha."
       } },
     { cat: "side", pork: 0, cheese: 0, seafood: 0, spicy: 0, chicken: 1,
       prices: pair(13900, 26900), tags: [], aller: ["chicken", "wheat", "soy"],
-      name: { ko: "후라이드닭강정", en: "Fried Gangjeong Chicken", ja: "フライドタッカンジョン", zh: "原味炸鸡块" },
+      name: { ko: "후라이드닭강정", en: "Fried Gangjeong Chicken", ja: "フライドタッカンジョン", zh: "原味炸鸡块", es: "Pollo frito gangjeong (natural)" },
       desc: {
         ko: "담백하게 튀겨 낸 닭강정. M(중) 또는 L(대).",
         en: "Crisp fried chicken pieces, plain. M or L.",
         ja: "あっさり揚げたタッカンジョン。MまたはL。",
-        zh: "原味酥炸鸡块，可选M或L。"
+        zh: "原味酥炸鸡块，可选M或L。",
+        es: "Trozos de pollo frito crujiente, sin salsa. M o L."
       } },
     { cat: "side", pork: 0, cheese: 0, seafood: 0, spicy: 1, chicken: 1,
       prices: pair(14900, 27900), tags: ["spicy"], aller: ["chicken", "wheat", "soy"],
-      name: { ko: "양념닭강정", en: "Sweet & Spicy Gangjeong Chicken", ja: "ヤンニョムタッカンジョン", zh: "甜辣炸鸡块" },
+      name: { ko: "양념닭강정", en: "Sweet & Spicy Gangjeong Chicken", ja: "ヤンニョムタッカンジョン", zh: "甜辣炸鸡块", es: "Pollo frito gangjeong (dulce y picante)" },
       desc: {
         ko: "매콤달콤한 양념을 입힌 닭강정. M 또는 L.",
         en: "Fried chicken in a sweet-spicy sauce. M or L.",
         ja: "甘辛いタレを絡めたタッカンジョン。MまたはL。",
-        zh: "裹上甜辣酱的炸鸡块，可选M或L。"
+        zh: "裹上甜辣酱的炸鸡块，可选M或L。",
+        es: "Pollo frito con salsa dulce y picante. M o L."
       } },
     { cat: "side", pork: 0, cheese: 0, seafood: 0, spicy: 0, chicken: 1,
       prices: pair(14900, 27900), tags: [], aller: ["chicken", "egg", "wheat", "mustard"],
-      name: { ko: "와사비마요닭강정", en: "Wasabi Mayo Gangjeong Chicken", ja: "わさびマヨタッカンジョン", zh: "芥末蛋黄酱炸鸡块" },
+      name: { ko: "와사비마요닭강정", en: "Wasabi Mayo Gangjeong Chicken", ja: "わさびマヨタッカンジョン", zh: "芥末蛋黄酱炸鸡块", es: "Pollo frito gangjeong (mayonesa de wasabi)" },
       desc: {
         ko: "와사비마요 소스를 올린 닭강정. M 또는 L.",
         en: "Fried chicken with wasabi mayonnaise. M or L.",
         ja: "わさびマヨソースをかけたタッカンジョン。MまたはL。",
-        zh: "淋上芥末蛋黄酱的炸鸡块，可选M或L。"
+        zh: "淋上芥末蛋黄酱的炸鸡块，可选M或L。",
+        es: "Pollo frito con mayonesa de wasabi. M o L."
       } },
 
     /* --- dessert --- */
     { cat: "dessert", pork: 0, cheese: 1, seafood: 0, spicy: 0,
       prices: one(8000), tags: ["meatfree"], aller: ["dairy", "wheat", "egg"],
-      name: { ko: "무화과얼그레이 케이크", en: "Fig Earl Grey Cake", ja: "いちじくアールグレイケーキ", zh: "无花果伯爵茶蛋糕" },
+      name: { ko: "무화과얼그레이 케이크", en: "Fig Earl Grey Cake", ja: "いちじくアールグレイケーキ", zh: "无花果伯爵茶蛋糕", es: "Tarta de higo y Earl Grey" },
       desc: {
         ko: "무화과와 얼그레이 향을 올린 조각 케이크.",
         en: "A slice layered with fig and Earl Grey.",
         ja: "いちじくとアールグレイの香りのケーキ。",
-        zh: "无花果与伯爵茶香气的切片蛋糕。"
+        zh: "无花果与伯爵茶香气的切片蛋糕。",
+        es: "Una porción en capas de higo y Earl Grey."
       } },
     { cat: "dessert", pork: 0, cheese: 1, seafood: 0, spicy: 0,
       prices: one(4000), tags: ["meatfree"], aller: ["dairy", "wheat", "egg"],
-      name: { ko: "블랙 말차롤", en: "Black Matcha Roll", ja: "黒抹茶ロール", zh: "黑抹茶卷" },
+      name: { ko: "블랙 말차롤", en: "Black Matcha Roll", ja: "黒抹茶ロール", zh: "黑抹茶卷", es: "Roll de matcha negro" },
       desc: {
         ko: "진한 말차 크림을 넣은 롤 케이크.",
         en: "Roll cake with a deep matcha cream.",
         ja: "濃い抹茶クリームのロールケーキ。",
-        zh: "浓郁抹茶奶油卷蛋糕。"
+        zh: "浓郁抹茶奶油卷蛋糕。",
+        es: "Brazo de gitano con crema intensa de matcha."
       } },
     { cat: "dessert", pork: 0, cheese: 1, seafood: 0, spicy: 0,
       prices: one(4500), tags: ["meatfree"], aller: ["dairy", "wheat", "egg"],
-      name: { ko: "미니쿠키 사르르버터쿠키", en: "Mini Butter Cookies", ja: "ミニバタークッキー", zh: "迷你黄油曲奇" },
+      name: { ko: "미니쿠키 사르르버터쿠키", en: "Mini Butter Cookies", ja: "ミニバタークッキー", zh: "迷你黄油曲奇", es: "Galletas de mantequilla mini" },
       desc: {
         ko: "입에서 사르르 녹는 미니 버터쿠키.",
         en: "Mini butter cookies that melt in the mouth.",
         ja: "口の中でとろけるミニバタークッキー。",
-        zh: "入口即化的迷你黄油曲奇。"
+        zh: "入口即化的迷你黄油曲奇。",
+        es: "Galletas mini de mantequilla que se deshacen en la boca."
       } },
     { cat: "dessert", pork: 0, cheese: 1, seafood: 0, spicy: 0,
       prices: one(5000), tags: ["meatfree"], aller: ["dairy", "wheat", "egg"],
-      name: { ko: "하트파이", en: "Heart Pie", ja: "ハートパイ", zh: "心形派" },
+      name: { ko: "하트파이", en: "Heart Pie", ja: "ハートパイ", zh: "心形派", es: "Pastel de corazón" },
       desc: {
         ko: "하트 모양으로 구운 버터 파이.",
         en: "A butter pie baked in a heart shape.",
         ja: "ハート形に焼いたバターパイ。",
-        zh: "心形烤制黄油派。"
+        zh: "心形烤制黄油派。",
+        es: "Pastel de mantequilla horneado en forma de corazón."
       } },
     { cat: "dessert", pork: 0, cheese: 1, seafood: 0, spicy: 0,
       prices: one(9000), tags: ["meatfree"], aller: ["dairy", "wheat", "egg"],
-      name: { ko: "딸기포레누아", en: "Strawberry Forêt Noire", ja: "いちごフォレノワール", zh: "草莓黑森林" },
+      name: { ko: "딸기포레누아", en: "Strawberry Forêt Noire", ja: "いちごフォレノワール", zh: "草莓黑森林", es: "Selva Negra de fresa" },
       desc: {
         ko: "딸기와 생크림을 겹겹이 올린 케이크.",
         en: "Layers of strawberry and fresh cream.",
         ja: "いちごと生クリームを重ねたケーキ。",
-        zh: "草莓与鲜奶油层层叠加的蛋糕。"
+        zh: "草莓与鲜奶油层层叠加的蛋糕。",
+        es: "Capas de fresa y nata fresca."
       } },
     { cat: "dessert", pork: 0, cheese: 1, seafood: 0, spicy: 0,
       prices: one(8000), tags: ["meatfree"], aller: ["dairy", "wheat", "egg"],
-      name: { ko: "사보이티라미수", en: "Savoi Tiramisu", ja: "サボイティラミス", zh: "萨伏依提拉米苏" },
+      name: { ko: "사보이티라미수", en: "Savoi Tiramisu", ja: "サボイティラミス", zh: "萨伏依提拉米苏", es: "Tiramisú Savoi" },
       desc: {
         ko: "마스카포네 크림을 넣은 티라미수.",
         en: "Tiramisu with mascarpone cream.",
         ja: "マスカルポーネクリームのティラミス。",
-        zh: "马斯卡彭奶油提拉米苏。"
+        zh: "马斯卡彭奶油提拉米苏。",
+        es: "Tiramisú con crema de mascarpone."
       } },
     { cat: "dessert", pork: 0, cheese: 1, seafood: 0, spicy: 0,
       prices: one(9000), tags: ["meatfree"], aller: ["dairy", "wheat", "egg"],
-      name: { ko: "번트 치즈케이크", en: "Burnt Cheesecake", ja: "バスクチーズケーキ", zh: "焦香芝士蛋糕" },
+      name: { ko: "번트 치즈케이크", en: "Burnt Cheesecake", ja: "バスクチーズケーキ", zh: "焦香芝士蛋糕", es: "Tarta de queso quemada" },
       desc: {
         ko: "겉을 진하게 태워 구운 치즈케이크.",
         en: "Cheesecake baked dark on top.",
         ja: "表面をしっかり焼き色つけたチーズケーキ。",
-        zh: "表面烤至焦香的芝士蛋糕。"
+        zh: "表面烤至焦香的芝士蛋糕。",
+        es: "Tarta de queso horneada con la superficie bien dorada."
       } },
     { cat: "dessert", pork: 0, cheese: 1, seafood: 0, spicy: 0,
       prices: one(39000), tags: ["meatfree"], aller: ["dairy", "wheat", "egg"],
-      name: { ko: "티라미수 홀케이크", en: "Tiramisu Whole Cake", ja: "ティラミスホールケーキ", zh: "提拉米苏整只蛋糕" },
+      name: { ko: "티라미수 홀케이크", en: "Tiramisu Whole Cake", ja: "ティラミスホールケーキ", zh: "提拉米苏整只蛋糕", es: "Tarta de tiramisú entera" },
       desc: {
         ko: "티라미수 홀케이크. 생일·기념일용으로 예약 문의해 주세요.",
         en: "Whole tiramisu cake — ask us in advance for birthdays and celebrations.",
         ja: "ティラミスのホールケーキ。誕生日・記念日はご予約ください。",
-        zh: "提拉米苏整只蛋糕，生日与纪念日请提前预订。"
+        zh: "提拉米苏整只蛋糕，生日与纪念日请提前预订。",
+        es: "Tarta entera de tiramisú; consúltenos con antelación para cumpleaños y celebraciones."
       } },
 
     /* --- drinks --- */
     { cat: "drink", prices: one(2000), tags: [], aller: [], meatfree: 1,
-      name: { ko: "코카콜라 355ml", en: "Coca-Cola 355ml", ja: "コカ・コーラ 355ml", zh: "可口可乐 355ml" }, desc: { ko: "", en: "", ja: "", zh: "" } },
+      name: { ko: "코카콜라 355ml", en: "Coca-Cola 355ml", ja: "コカ・コーラ 355ml", zh: "可口可乐 355ml", es: "Coca-Cola 355 ml" }, desc: { ko: "", en: "", ja: "", zh: "", es: "" } },
     { cat: "drink", prices: one(2000), tags: [], aller: [], meatfree: 1,
-      name: { ko: "스프라이트 355ml", en: "Sprite 355ml", ja: "スプライト 355ml", zh: "雪碧 355ml" }, desc: { ko: "", en: "", ja: "", zh: "" } },
+      name: { ko: "스프라이트 355ml", en: "Sprite 355ml", ja: "スプライト 355ml", zh: "雪碧 355ml", es: "Sprite 355 ml" }, desc: { ko: "", en: "", ja: "", zh: "", es: "" } },
     { cat: "drink", prices: one(2000), tags: [], aller: [], meatfree: 1,
-      name: { ko: "코카콜라 제로 355ml", en: "Coca-Cola Zero 355ml", ja: "コカ・コーラ ゼロ 355ml", zh: "零度可乐 355ml" }, desc: { ko: "", en: "", ja: "", zh: "" } },
+      name: { ko: "코카콜라 제로 355ml", en: "Coca-Cola Zero 355ml", ja: "コカ・コーラ ゼロ 355ml", zh: "零度可乐 355ml", es: "Coca-Cola Zero 355 ml" }, desc: { ko: "", en: "", ja: "", zh: "", es: "" } },
     { cat: "drink", prices: one(2500), tags: [], aller: [], meatfree: 1,
-      name: { ko: "코카콜라 500ml", en: "Coca-Cola 500ml", ja: "コカ・コーラ 500ml", zh: "可口可乐 500ml" }, desc: { ko: "", en: "", ja: "", zh: "" } },
+      name: { ko: "코카콜라 500ml", en: "Coca-Cola 500ml", ja: "コカ・コーラ 500ml", zh: "可口可乐 500ml", es: "Coca-Cola 500 ml" }, desc: { ko: "", en: "", ja: "", zh: "", es: "" } },
     { cat: "drink", prices: one(2500), tags: [], aller: [], meatfree: 1,
-      name: { ko: "스프라이트 500ml", en: "Sprite 500ml", ja: "スプライト 500ml", zh: "雪碧 500ml" }, desc: { ko: "", en: "", ja: "", zh: "" } },
+      name: { ko: "스프라이트 500ml", en: "Sprite 500ml", ja: "スプライト 500ml", zh: "雪碧 500ml", es: "Sprite 500 ml" }, desc: { ko: "", en: "", ja: "", zh: "", es: "" } },
     { cat: "drink", prices: one(2500), tags: [], aller: [], meatfree: 1,
-      name: { ko: "코카콜라 제로 500ml", en: "Coca-Cola Zero 500ml", ja: "コカ・コーラ ゼロ 500ml", zh: "零度可乐 500ml" }, desc: { ko: "", en: "", ja: "", zh: "" } },
+      name: { ko: "코카콜라 제로 500ml", en: "Coca-Cola Zero 500ml", ja: "コカ・コーラ ゼロ 500ml", zh: "零度可乐 500ml", es: "Coca-Cola Zero 500 ml" }, desc: { ko: "", en: "", ja: "", zh: "", es: "" } },
     { cat: "drink", prices: one(4000), tags: [], aller: [], meatfree: 1,
-      name: { ko: "아메리카노", en: "Americano", ja: "アメリカーノ", zh: "美式咖啡" }, desc: { ko: "따뜻한 아메리카노.", en: "Hot americano.", ja: "ホットアメリカーノ。", zh: "热美式咖啡。" } },
+      name: { ko: "아메리카노", en: "Americano", ja: "アメリカーノ", zh: "美式咖啡", es: "Americano" }, desc: { ko: "따뜻한 아메리카노.", en: "Hot americano.", ja: "ホットアメリカーノ。", zh: "热美式咖啡。", es: "Americano caliente." } },
     { cat: "drink", prices: one(4500), tags: [], aller: [], meatfree: 1,
-      name: { ko: "ICE 아메리카노", en: "Iced Americano", ja: "アイスアメリカーノ", zh: "冰美式咖啡" }, desc: { ko: "얼음 가득 시원한 아메리카노.", en: "Americano over ice.", ja: "氷たっぷりのアメリカーノ。", zh: "加冰美式咖啡。" } },
+      name: { ko: "ICE 아메리카노", en: "Iced Americano", ja: "アイスアメリカーノ", zh: "冰美式咖啡", es: "Americano helado" }, desc: { ko: "얼음 가득 시원한 아메리카노.", en: "Americano over ice.", ja: "氷たっぷりのアメリカーノ。", zh: "加冰美式咖啡。", es: "Americano con hielo." } },
 
     /* --- shakes & ades --- */
     { cat: "shake", prices: one(7500), tags: [], aller: ["dairy"], meatfree: 1,
-      name: { ko: "곤드망고쉐이크", en: "Gondeu Mango Shake", ja: "ゴンドゥマンゴーシェイク", zh: "芒果奶昔" }, desc: { ko: "망고를 듬뿍 갈아 만든 쉐이크.", en: "A thick shake blended with plenty of mango.", ja: "マンゴーをたっぷり使ったシェイク。", zh: "芒果打足量的浓稠奶昔。" } },
+      name: { ko: "곤드망고쉐이크", en: "Gondeu Mango Shake", ja: "ゴンドゥマンゴーシェイク", zh: "芒果奶昔", es: "Batido de mango Gondeu" }, desc: { ko: "망고를 듬뿍 갈아 만든 쉐이크.", en: "A thick shake blended with plenty of mango.", ja: "マンゴーをたっぷり使ったシェイク。", zh: "芒果打足量的浓稠奶昔。", es: "Batido espeso con abundante mango." } },
     { cat: "shake", prices: one(8900), tags: [], aller: ["dairy"], meatfree: 1,
-      name: { ko: "애플망고쉐이크", en: "Apple Mango Shake", ja: "アップルマンゴーシェイク", zh: "苹果芒果奶昔" }, desc: { ko: "애플망고를 넣은 진한 쉐이크.", en: "Rich shake with apple mango.", ja: "アップルマンゴーの濃厚シェイク。", zh: "苹果芒果浓奶昔。" } },
+      name: { ko: "애플망고쉐이크", en: "Apple Mango Shake", ja: "アップルマンゴーシェイク", zh: "苹果芒果奶昔", es: "Batido de mango apple" }, desc: { ko: "애플망고를 넣은 진한 쉐이크.", en: "Rich shake with apple mango.", ja: "アップルマンゴーの濃厚シェイク。", zh: "苹果芒果浓奶昔。", es: "Batido cremoso de mango de la variedad apple." } },
     { cat: "shake", prices: one(7000), tags: [], aller: ["dairy"], meatfree: 1,
-      name: { ko: "한라봉쉐이크", en: "Hallabong Shake", ja: "ハルラボンシェイク", zh: "汉拿峰柑橘奶昔" }, desc: { ko: "제주 한라봉으로 만든 상큼한 쉐이크.", en: "A tangy shake made with Jeju hallabong citrus.", ja: "済州ハルラボンの爽やかなシェイク。", zh: "济州汉拿峰柑橘的清爽奶昔。" } },
+      name: { ko: "한라봉쉐이크", en: "Hallabong Shake", ja: "ハルラボンシェイク", zh: "汉拿峰柑橘奶昔", es: "Batido de hallabong" }, desc: { ko: "제주 한라봉으로 만든 상큼한 쉐이크.", en: "A tangy shake made with Jeju hallabong citrus.", ja: "済州ハルラボンの爽やかなシェイク。", zh: "济州汉拿峰柑橘的清爽奶昔。", es: "Batido refrescante con cítrico hallabong de Jeju." } },
     { cat: "shake", prices: one(7000), tags: [], aller: ["dairy"], meatfree: 1,
-      name: { ko: "딸기쉐이크", en: "Strawberry Shake", ja: "いちごシェイク", zh: "草莓奶昔" }, desc: { ko: "딸기를 갈아 넣은 쉐이크.", en: "Strawberry blended shake.", ja: "いちごをブレンドしたシェイク。", zh: "草莓打制的奶昔。" } },
+      name: { ko: "딸기쉐이크", en: "Strawberry Shake", ja: "いちごシェイク", zh: "草莓奶昔", es: "Batido de fresa" }, desc: { ko: "딸기를 갈아 넣은 쉐이크.", en: "Strawberry blended shake.", ja: "いちごをブレンドしたシェイク。", zh: "草莓打制的奶昔。", es: "Batido con fresa triturada." } },
     { cat: "shake", prices: one(7000), tags: [], aller: ["dairy"], meatfree: 1,
-      name: { ko: "청귤쉐이크", en: "Green Tangerine Shake", ja: "青みかんシェイク", zh: "青橘奶昔" }, desc: { ko: "제주 청귤의 새콤한 맛을 살린 쉐이크.", en: "Shake with the tart taste of Jeju green tangerine.", ja: "済州青みかんの酸味を生かしたシェイク。", zh: "济州青橘酸甜风味的奶昔。" } },
+      name: { ko: "청귤쉐이크", en: "Green Tangerine Shake", ja: "青みかんシェイク", zh: "青橘奶昔", es: "Batido de mandarina verde" }, desc: { ko: "제주 청귤의 새콤한 맛을 살린 쉐이크.", en: "Shake with the tart taste of Jeju green tangerine.", ja: "済州青みかんの酸味を生かしたシェイク。", zh: "济州青橘酸甜风味的奶昔。", es: "Batido con el toque ácido de la mandarina verde de Jeju." } },
     { cat: "shake", prices: one(7000), tags: [], aller: ["dairy"], meatfree: 1,
-      name: { ko: "자몽쉐이크", en: "Grapefruit Shake", ja: "グレープフルーツシェイク", zh: "西柚奶昔" }, desc: { ko: "자몽의 쌉쌀한 향이 살아 있는 쉐이크.", en: "Shake with the bitter note of grapefruit.", ja: "グレープフルーツのほろ苦さが香るシェイク。", zh: "西柚微苦清香的奶昔。" } },
+      name: { ko: "자몽쉐이크", en: "Grapefruit Shake", ja: "グレープフルーツシェイク", zh: "西柚奶昔", es: "Batido de pomelo" }, desc: { ko: "자몽의 쌉쌀한 향이 살아 있는 쉐이크.", en: "Shake with the bitter note of grapefruit.", ja: "グレープフルーツのほろ苦さが香るシェイク。", zh: "西柚微苦清香的奶昔。", es: "Batido con el amargor aromático del pomelo." } },
     { cat: "shake", prices: one(7500), tags: [], aller: [], meatfree: 1,
-      name: { ko: "망고에이드", en: "Mango Ade", ja: "マンゴーエード", zh: "芒果气泡饮" }, desc: { ko: "망고에 탄산을 더한 청량한 에이드.", en: "Mango with sparkling water.", ja: "マンゴーに炭酸を加えた爽やかなエード。", zh: "芒果加气泡水的清爽饮品。" } },
+      name: { ko: "망고에이드", en: "Mango Ade", ja: "マンゴーエード", zh: "芒果气泡饮", es: "Refresco de mango" }, desc: { ko: "망고에 탄산을 더한 청량한 에이드.", en: "Mango with sparkling water.", ja: "マンゴーに炭酸を加えた爽やかなエード。", zh: "芒果加气泡水的清爽饮品。", es: "Mango con agua con gas." } },
     { cat: "shake", prices: one(7500), tags: [], aller: [], meatfree: 1,
-      name: { ko: "한라봉에이드", en: "Hallabong Ade", ja: "ハルラボンエード", zh: "汉拿峰气泡饮" }, desc: { ko: "제주 한라봉과 탄산의 조합.", en: "Jeju hallabong with sparkling water.", ja: "済州ハルラボンと炭酸の組み合わせ。", zh: "济州汉拿峰柑橘配气泡水。" } },
+      name: { ko: "한라봉에이드", en: "Hallabong Ade", ja: "ハルラボンエード", zh: "汉拿峰气泡饮", es: "Refresco de hallabong" }, desc: { ko: "제주 한라봉과 탄산의 조합.", en: "Jeju hallabong with sparkling water.", ja: "済州ハルラボンと炭酸の組み合わせ。", zh: "济州汉拿峰柑橘配气泡水。", es: "Hallabong de Jeju con agua con gas." } },
     { cat: "shake", prices: one(7500), tags: [], aller: [], meatfree: 1,
-      name: { ko: "딸기에이드", en: "Strawberry Ade", ja: "いちごエード", zh: "草莓气泡饮" }, desc: { ko: "딸기와 탄산을 더한 에이드.", en: "Strawberry with sparkling water.", ja: "いちごと炭酸のエード。", zh: "草莓加气泡水。" } },
+      name: { ko: "딸기에이드", en: "Strawberry Ade", ja: "いちごエード", zh: "草莓气泡饮", es: "Refresco de fresa" }, desc: { ko: "딸기와 탄산을 더한 에이드.", en: "Strawberry with sparkling water.", ja: "いちごと炭酸のエード。", zh: "草莓加气泡水。", es: "Fresa con agua con gas." } },
     { cat: "shake", prices: one(7500), tags: [], aller: [], meatfree: 1,
-      name: { ko: "청귤에이드", en: "Green Tangerine Ade", ja: "青みかんエード", zh: "青橘气泡饮" }, desc: { ko: "청귤의 새콤함에 탄산을 더했습니다.", en: "Tart green tangerine with sparkling water.", ja: "青みかんの酸味に炭酸を加えて。", zh: "青橘酸味加气泡水。" } },
+      name: { ko: "청귤에이드", en: "Green Tangerine Ade", ja: "青みかんエード", zh: "青橘气泡饮", es: "Refresco de mandarina verde" }, desc: { ko: "청귤의 새콤함에 탄산을 더했습니다.", en: "Tart green tangerine with sparkling water.", ja: "青みかんの酸味に炭酸を加えて。", zh: "青橘酸味加气泡水。", es: "Mandarina verde ácida con agua con gas." } },
     { cat: "shake", prices: one(7500), tags: [], aller: [], meatfree: 1,
-      name: { ko: "자몽에이드", en: "Grapefruit Ade", ja: "グレープフルーツエード", zh: "西柚气泡饮" }, desc: { ko: "자몽에 탄산을 더한 에이드.", en: "Grapefruit with sparkling water.", ja: "グレープフルーツと炭酸のエード。", zh: "西柚加气泡水。" } },
+      name: { ko: "자몽에이드", en: "Grapefruit Ade", ja: "グレープフルーツエード", zh: "西柚气泡饮", es: "Refresco de pomelo" }, desc: { ko: "자몽에 탄산을 더한 에이드.", en: "Grapefruit with sparkling water.", ja: "グレープフルーツと炭酸のエード。", zh: "西柚加气泡水。", es: "Pomelo con agua con gas." } },
 
     /* --- alcohol --- */
     { cat: "alcohol", prices: one(5000), tags: ["alc"], aller: [], pork: 0,
-      name: { ko: "참이슬", en: "Chamisul Soju", ja: "チャミスル（焼酎）", zh: "真露烧酒" }, desc: { ko: "소주 1병 (360ml).", en: "Soju, 1 bottle (360ml).", ja: "焼酎 1本（360ml）。", zh: "烧酒1瓶（360ml）。" } },
+      name: { ko: "참이슬", en: "Chamisul Soju", ja: "チャミスル（焼酎）", zh: "真露烧酒", es: "Soju Chamisul" }, desc: { ko: "소주 1병 (360ml).", en: "Soju, 1 bottle (360ml).", ja: "焼酎 1本（360ml）。", zh: "烧酒1瓶（360ml）。", es: "Soju, 1 botella (360 ml)." } },
     { cat: "alcohol", prices: one(5000), tags: ["alc"], aller: [], pork: 0,
-      name: { ko: "한라산순한", en: "Hallasan Smooth Soju", ja: "ハルラサン（まろやか）", zh: "汉拿山柔和烧酒" }, desc: { ko: "제주 한라산 소주, 순한 도수.", en: "Jeju Hallasan soju, the smoother version.", ja: "済州ハルラサン焼酎のまろやかタイプ。", zh: "济州汉拿山烧酒，口感柔和。" } },
+      name: { ko: "한라산순한", en: "Hallasan Smooth Soju", ja: "ハルラサン（まろやか）", zh: "汉拿山柔和烧酒", es: "Soju Hallasan suave" }, desc: { ko: "제주 한라산 소주, 순한 도수.", en: "Jeju Hallasan soju, the smoother version.", ja: "済州ハルラサン焼酎のまろやかタイプ。", zh: "济州汉拿山烧酒，口感柔和。", es: "Soju Hallasan de Jeju, la versión más suave." } },
     { cat: "alcohol", prices: one(5000), tags: ["alc"], aller: [], pork: 0,
-      name: { ko: "한라산21", en: "Hallasan 21 Soju", ja: "ハルラサン21", zh: "汉拿山21烧酒" }, desc: { ko: "알코올 21도의 한라산 소주.", en: "Hallasan soju at 21% ABV.", ja: "アルコール21度のハルラサン焼酎。", zh: "酒精度21%的汉拿山烧酒。" } },
+      name: { ko: "한라산21", en: "Hallasan 21 Soju", ja: "ハルラサン21", zh: "汉拿山21烧酒", es: "Soju Hallasan 21" }, desc: { ko: "알코올 21도의 한라산 소주.", en: "Hallasan soju at 21% ABV.", ja: "アルコール21度のハルラサン焼酎。", zh: "酒精度21%的汉拿山烧酒。", es: "Soju Hallasan con 21 % de alcohol." } },
     { cat: "alcohol", prices: one(5000), tags: ["alc"], aller: ["wheat"], pork: 0,
-      name: { ko: "카스", en: "Cass Beer", ja: "カスビール", zh: "Cass 啤酒" }, desc: { ko: "국산 라거 맥주 1병.", en: "Korean lager, 1 bottle.", ja: "韓国ラガービール1本。", zh: "韩国拉格啤酒1瓶。" } },
+      name: { ko: "카스", en: "Cass Beer", ja: "カスビール", zh: "Cass 啤酒", es: "Cerveza Cass" }, desc: { ko: "국산 라거 맥주 1병.", en: "Korean lager, 1 bottle.", ja: "韓国ラガービール1本。", zh: "韩国拉格啤酒1瓶。", es: "Cerveza lager coreana, 1 botella." } },
     { cat: "alcohol", prices: one(5000), tags: ["alc"], aller: ["wheat"], pork: 0,
-      name: { ko: "테라", en: "Terra Beer", ja: "テラビール", zh: "Terra 啤酒" }, desc: { ko: "국산 라거 맥주 1병.", en: "Korean lager, 1 bottle.", ja: "韓国ラガービール1本。", zh: "韩国拉格啤酒1瓶。" } },
+      name: { ko: "테라", en: "Terra Beer", ja: "テラビール", zh: "Terra 啤酒", es: "Cerveza Terra" }, desc: { ko: "국산 라거 맥주 1병.", en: "Korean lager, 1 bottle.", ja: "韓国ラガービール1本。", zh: "韩国拉格啤酒1瓶。", es: "Cerveza lager coreana, 1 botella." } },
     { cat: "alcohol", prices: one(6000), tags: ["alc"], aller: ["wheat"], pork: 0,
-      name: { ko: "테라생", en: "Terra Draft Beer", ja: "テラ生ビール", zh: "Terra 生啤" }, desc: { ko: "생맥주 한 잔.", en: "Draft beer, one glass.", ja: "生ビール1杯。", zh: "生啤一杯。" } },
+      name: { ko: "테라생", en: "Terra Draft Beer", ja: "テラ生ビール", zh: "Terra 生啤", es: "Cerveza Terra de barril" }, desc: { ko: "생맥주 한 잔.", en: "Draft beer, one glass.", ja: "生ビール1杯。", zh: "生啤一杯。", es: "Cerveza de barril, un vaso." } },
     { cat: "alcohol", prices: one(5000), tags: ["alc"], aller: ["wheat"], pork: 0,
-      name: { ko: "제로맥주 하이트", en: "Hite Zero 0.0 (Non-alcoholic)", ja: "ハイトゼロ0.0（ノンアルコール）", zh: "Hite Zero 0.0 无酒精啤酒" }, desc: { ko: "알코올 0.0%의 무알콜 맥주. 운전하실 때도 부담 없이.", en: "Non-alcoholic beer, 0.0% ABV.", ja: "アルコール0.0%のノンアルコールビール。", zh: "0.0%无酒精啤酒。" } },
+      name: { ko: "제로맥주 하이트", en: "Hite Zero 0.0 (Non-alcoholic)", ja: "ハイトゼロ0.0（ノンアルコール）", zh: "Hite Zero 0.0 无酒精啤酒", es: "Hite Zero 0.0 (sin alcohol)" }, desc: { ko: "알코올 0.0%의 무알콜 맥주. 운전하실 때도 부담 없이.", en: "Non-alcoholic beer, 0.0% ABV.", ja: "アルコール0.0%のノンアルコールビール。", zh: "0.0%无酒精啤酒。", es: "Cerveza sin alcohol, 0,0 %." } },
 
     /* --- takeaway extras --- */
     { cat: "extra", prices: one(700), tags: [], aller: ["dairy", "egg"], pork: 0,
-      name: { ko: "갈릭소스", en: "Garlic Sauce", ja: "ガーリックソース", zh: "蒜香酱" }, desc: { ko: "포장 주문 시 추가.", en: "Add-on for takeaway orders.", ja: "テイクアウト時の追加。", zh: "打包时加购。" } },
+      name: { ko: "갈릭소스", en: "Garlic Sauce", ja: "ガーリックソース", zh: "蒜香酱", es: "Salsa de ajo" }, desc: { ko: "포장 주문 시 추가.", en: "Add-on for takeaway orders.", ja: "テイクアウト時の追加。", zh: "打包时加购。", es: "Extra para pedidos para llevar." } },
     { cat: "extra", prices: one(500), tags: [], aller: [], pork: 0,
-      name: { ko: "피클", en: "Pickles", ja: "ピクルス", zh: "酸黄瓜" }, desc: { ko: "포장 주문 시 추가.", en: "Add-on for takeaway orders.", ja: "テイクアウト時の追加。", zh: "打包时加购。" } },
+      name: { ko: "피클", en: "Pickles", ja: "ピクルス", zh: "酸黄瓜", es: "Pepinillos" }, desc: { ko: "포장 주문 시 추가.", en: "Add-on for takeaway orders.", ja: "テイクアウト時の追加。", zh: "打包时加购。", es: "Extra para pedidos para llevar." } },
     { cat: "extra", prices: one(200), tags: [], aller: [], pork: 0,
-      name: { ko: "핫소스", en: "Hot Sauce", ja: "ホットソース", zh: "辣酱" }, desc: { ko: "포장 주문 시 추가.", en: "Add-on for takeaway orders.", ja: "テイクアウト時の追加。", zh: "打包时加购。" } },
+      name: { ko: "핫소스", en: "Hot Sauce", ja: "ホットソース", zh: "辣酱", es: "Salsa picante" }, desc: { ko: "포장 주문 시 추가.", en: "Add-on for takeaway orders.", ja: "テイクアウト時の追加。", zh: "打包时加购。", es: "Extra para pedidos para llevar." } },
     { cat: "extra", prices: one(200), tags: [], aller: ["dairy"], pork: 0,
-      name: { ko: "파마산", en: "Parmesan Cheese", ja: "パルメザンチーズ", zh: "帕玛森芝士" }, desc: { ko: "포장 주문 시 추가.", en: "Add-on for takeaway orders.", ja: "テイクアウト時の追加。", zh: "打包时加购。" } }
+      name: { ko: "파마산", en: "Parmesan Cheese", ja: "パルメザンチーズ", zh: "帕玛森芝士", es: "Queso parmesano" }, desc: { ko: "포장 주문 시 추가.", en: "Add-on for takeaway orders.", ja: "テイクアウト時の追加。", zh: "打包时加购。", es: "Extra para pedidos para llevar." } }
   ];
 
   /* ================= render ================= */
@@ -800,7 +870,7 @@
     document.getElementById("heroSub").textContent = u.sub;
     document.getElementById("footNote").textContent = u.foot;
     document.getElementById("poweredLink").innerHTML = '<span class="dot" aria-hidden="true"></span>' + esc(u.powered);
-    document.title = u.store + " · 4\uAC1C \uAD6D\uC5B4 \uBA54\uB274\uD310";
+    document.title = u.store + " · " + u.docTitle;
 
     document.getElementById("heroMeta").innerHTML = u.meta.map(function (t) {
       return "<span>" + esc(t) + "</span>";
@@ -816,7 +886,7 @@
   }
 
   function allerLabel(lang) {
-    return lang === "ko" ? "알레르기" : lang === "ja" ? "アレルギー" : lang === "zh" ? "过敏原" : "Allergens";
+    return lang === "ko" ? "알레르기" : lang === "ja" ? "アレルギー" : lang === "zh" ? "过敏原" : lang === "es" ? "Alérgenos" : "Allergens";
   }
 
   function renderPizzaOptions(lang) {
@@ -882,10 +952,10 @@
     html += '<section class="info"><h3>' + esc(u.infoTitle) + "</h3><dl>";
     u.rows.forEach(function (r) {
       var val = esc(r[1]);
-      if (r[0] === (lang === "ko" ? "전화" : lang === "ja" ? "電話" : lang === "zh" ? "电话" : "Phone")) {
+      if (r[0] === (lang === "ko" ? "전화" : lang === "ja" ? "電話" : lang === "zh" ? "电话" : lang === "es" ? "Teléfono" : "Phone")) {
         val = '<a href="' + PHONE_TEL + '">' + PHONE + "</a>";
       }
-      if (r[0] === (lang === "ko" ? "주소" : lang === "ja" ? "住所" : lang === "zh" ? "地址" : "Address")) {
+      if (r[0] === (lang === "ko" ? "주소" : lang === "ja" ? "住所" : lang === "zh" ? "地址" : lang === "es" ? "Dirección" : "Address")) {
         val = '<a href="' + MAPS + '" target="_blank" rel="noopener">' + val + "</a>";
       }
       html += "<dt>" + esc(r[0]) + "</dt><dd>" + val + "</dd>";
@@ -945,6 +1015,7 @@
     if (nav.indexOf("ja") === 0) return "ja";
     if (nav.indexOf("zh") === 0) return "zh";
     if (nav.indexOf("ko") === 0) return "ko";
+    if (nav.indexOf("es") === 0) return "es";
     if (nav.indexOf("en") === 0) return "en";
     return "ko";
   }
