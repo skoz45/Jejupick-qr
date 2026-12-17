@@ -9,12 +9,14 @@ GitHub Pages(무료 정적 호스팅)로 서비스되며, 서버나 빌드 과�
 | --- | --- |
 | 서비스 소개 | https://skoz45.github.io/Jejupick-qr/ |
 | 샘플 메뉴판 (한/영/일/중) | https://skoz45.github.io/Jejupick-qr/sample/ |
+| 종달돌담피자 실제 메뉴판 (한/영/일/중) | https://skoz45.github.io/Jejupick-qr/jongdal-doldam-pizza/ |
 
 ## 구성
 
 ```
 index.html            서비스 소개 페이지 (히어로 · 기능 · 사용 방법 · 샘플 QR)
 sample/index.html     실제 QR 메뉴판 샘플 (언어 탭 4개, 카테고리 4개, 메뉴 18개)
+jongdal-doldam-pizza/ 종달돌담피자 매장 메뉴판 (언어 4개, 카테고리 7개, 메뉴 58개, 식이·알레르기 필터, img/ 사진 4장)
 assets/sample-qr.svg  샘플 메뉴판 주소를 담은 QR 코드 (SVG)
 .nojekyll             GitHub Pages에서 Jekyll 처리 없이 파일 그대로 서비스
 ```
