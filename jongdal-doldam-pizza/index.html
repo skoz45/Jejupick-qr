@@ -103,6 +103,23 @@
   .item-desc{font-size:12.5px;color:var(--muted);margin:5px 0 0;line-height:1.55}
   .item-aller{font-size:11px;color:#9a9086;margin:6px 0 0;line-height:1.5}
   .item-aller b{color:#8a7f72;font-weight:700}
+
+  /* ---------- pizza add-on options ---------- */
+  .pz-opt{background:#fff;border:1px solid #e2d5c2;border-radius:var(--radius);overflow:hidden;margin-bottom:11px;box-shadow:0 4px 14px rgba(47,81,69,.06)}
+  .pz-opt-head{display:flex;align-items:center;gap:11px;padding:12px 14px;background:linear-gradient(135deg,var(--green) 0%,#3c6656 100%);color:#fff}
+  .pz-opt-head .pz-ico{flex:0 0 auto;width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.15);display:grid;place-items:center;font-size:18px}
+  .pz-opt-head h4{font-size:14.5px;font-weight:800;letter-spacing:-.01em;margin:0;line-height:1.35}
+  .pz-opt-notice{display:inline-block;margin:5px 0 0;font-size:11px;font-weight:700;line-height:1.3;color:#1f4638;background:var(--green-soft);padding:3px 9px;border-radius:999px}
+  .pz-opt-list{list-style:none;margin:0;padding:0}
+  .pz-opt-list li{display:flex;align-items:flex-start;gap:11px;padding:12px 14px;border-top:1px dashed var(--line)}
+  .pz-opt-mark{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-size:15px;margin-top:1px}
+  .pz-opt-body{flex:1;min-width:0}
+  .pz-opt-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .pz-opt-name{font-size:14.5px;font-weight:800;letter-spacing:-.015em;line-height:1.4;color:var(--ink)}
+  .pz-opt-price{flex:0 0 auto;font-size:14px;font-weight:800;color:var(--accent);letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .pz-opt-desc{font-size:12px;color:var(--muted);margin:4px 0 0;line-height:1.5}
+  .pz-opt-aller{font-size:11px;color:#9a9086;margin:5px 0 0;line-height:1.45}
+  .pz-opt-aller b{color:#8a7f72;font-weight:700}
   .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
   .tag{font-size:10.5px;font-weight:700;padding:2.5px 7px;border-radius:6px;background:#f3ece2;color:#7a7168;letter-spacing:.01em}
   .tag.nopork{background:var(--green-soft);color:#2b5949}
@@ -221,6 +238,8 @@
       filterLabel: "식이 · 알레르기 필터",
       filterNote: "‘고기 없음(Meat-free)’은 고기·해산물을 넣지 않은 메뉴로, 치즈와 유제품은 포함됩니다. 비건(Vegan)이 아닙니다.",
       countOne: "메뉴 {n}개",
+      pzOptTitle: "피자 추가 옵션",
+      pzOptNotice: "모든 피자에 추가 가능",
       infoTitle: "이용 안내",
       rows: [
         ["영업시간", "매일 10:30 – 21:30 (라스트오더 21:00, 브레이크타임 없음)"],
@@ -247,6 +266,8 @@
       filterLabel: "Dietary & allergen filter",
       filterNote: "\u201CMeat-free\u201D means no meat or seafood; cheese and dairy are included. It is not vegan.",
       countOne: "{n} items",
+      pzOptTitle: "Pizza Add-ons",
+      pzOptNotice: "All pizzas customizable",
       infoTitle: "Good to know",
       rows: [
         ["Hours", "Daily 10:30 – 21:30 (last order 21:00, no break)"],
@@ -273,6 +294,8 @@
       filterLabel: "食事・アレルギー絞り込み",
       filterNote: "「肉なし（Meat-free）」は肉・海鮮を使わないメニューで、チーズ・乳製品は含みます。ヴィーガンではありません。",
       countOne: "{n}品",
+      pzOptTitle: "ピザ追加オプション",
+      pzOptNotice: "すべてのピザに追加可能",
       infoTitle: "ご案内",
       rows: [
         ["営業時間", "毎日 10:30 – 21:30（ラストオーダー 21:00、休憩なし）"],
@@ -299,6 +322,8 @@
       filterLabel: "饮食 · 过敏筛选",
       filterNote: "“无肉（Meat-free）”指不含肉类和海鲜，但含芝士与乳制品，并非纯素（Vegan）。",
       countOne: "共 {n} 项",
+      pzOptTitle: "披萨加选选项",
+      pzOptNotice: "所有披萨均可加选",
       infoTitle: "用餐须知",
       rows: [
         ["营业时间", "每天 10:30 – 21:30（最后点单 21:00，无午休）"],
@@ -349,6 +374,42 @@
   };
 
   var BADGE = { sig: { ko: "대표", en: "SIGNATURE", ja: "名物", zh: "招牌" } };
+
+  /* ================= pizza add-on options ================= */
+  var PIZZA_OPTIONS = [
+    { icon: "🧀", price: 4500, aller: ["dairy"],
+      name: { ko: "점보 치즈 크러스트", en: "Jumbo Cheese Crust", ja: "ジャンボチーズクラスト", zh: "特大芝士卷边" },
+      desc: {
+        ko: "피자 도우 끝 엣지에 치즈 추가",
+        en: "Cheese added along the crust edge",
+        ja: "ピザ生地の端（エッジ）にチーズを追加",
+        zh: "在披萨饼边边缘加入芝士"
+      } },
+    { icon: "🍠", price: 4500, aller: ["dairy"],
+      name: { ko: "고구마 크러스트", en: "Sweet Potato Crust", ja: "サツマイモクラスト", zh: "红薯卷边" },
+      desc: {
+        ko: "피자 도우 끝 엣지에 고구마 무스 추가",
+        en: "Sweet potato mousse added along the crust edge",
+        ja: "ピザ生地の端（エッジ）にサツマイモムースを追加",
+        zh: "在披萨饼边边缘加入红薯泥"
+      } },
+    { icon: "✨", price: 6500, aller: ["dairy"],
+      name: { ko: "리치골드", en: "Rich Gold Crust", ja: "リッチゴールドクラスト", zh: "黄金双拼卷边" },
+      desc: {
+        ko: "점보 치즈 크러스트 + 고구마 크러스트 함께 추가",
+        en: "Jumbo Cheese Crust + Sweet Potato Crust, together",
+        ja: "ジャンボチーズクラスト＋サツマイモクラストを一緒に追加",
+        zh: "同时加入特大芝士卷边和红薯卷边"
+      } },
+    { icon: "➕", price: 4000, aller: ["dairy"],
+      name: { ko: "토핑 치즈 추가 (모짜렐라 100g)", en: "Extra Mozzarella Topping · 100g", ja: "トッピングチーズ追加（モッツァレラ 100g）", zh: "加选芝士配料（马苏里拉 100g）" },
+      desc: {
+        ko: "제조 시 위 토핑 모짜렐라 치즈 추가",
+        en: "Extra mozzarella added on top when made (100g)",
+        ja: "製造時にトッピング用モッツァレラチーズを追加",
+        zh: "制作时在表面加选马苏里拉芝士"
+      } }
+  ];
 
   /* ================= categories ================= */
   var CATS = [
@@ -754,6 +815,32 @@
     }).join("");
   }
 
+  function allerLabel(lang) {
+    return lang === "ko" ? "알레르기" : lang === "ja" ? "アレルギー" : lang === "zh" ? "过敏原" : "Allergens";
+  }
+
+  function renderPizzaOptions(lang) {
+    var u = UI[lang];
+    var rows = PIZZA_OPTIONS.map(function (o) {
+      var aller = (o.aller || []).filter(function (a) { return ALLER[a]; }).map(function (a) {
+        return esc(pick(ALLER[a]));
+      }).join(" · ");
+      return '<li>' +
+        '<span class="pz-opt-mark" aria-hidden="true">' + o.icon + '</span>' +
+        '<div class="pz-opt-body">' +
+          '<div class="pz-opt-row"><span class="pz-opt-name">' + esc(pick(o.name)) + '</span>' +
+          '<span class="pz-opt-price">' + won(o.price) + '</span></div>' +
+          '<p class="pz-opt-desc">' + esc(pick(o.desc)) + '</p>' +
+          (aller ? '<p class="pz-opt-aller"><b>' + esc(allerLabel(lang)) + '</b> ' + aller + '</p>' : '') +
+        '</div></li>';
+    }).join("");
+    return '<section class="pz-opt" aria-label="' + esc(u.pzOptTitle) + '">' +
+      '<div class="pz-opt-head"><span class="pz-ico" aria-hidden="true">🧀</span><div>' +
+      '<h4>' + esc(u.pzOptTitle) + '</h4>' +
+      '<p class="pz-opt-notice">' + esc(u.pzOptNotice) + '</p>' +
+      '</div></div><ul class="pz-opt-list">' + rows + '</ul></section>';
+  }
+
   function renderMenu(lang) {
     var u = UI[lang];
     var menu = document.getElementById("menu");
@@ -766,6 +853,7 @@
 
       html += '<section class="cat" id="cat-' + c.id + '">';
       html += '<div class="cat-head"><h3>' + c.icon + " " + esc(pick(c.name)) + '</h3><span class="rule"></span></div>';
+      if (c.id === "pizza") html += renderPizzaOptions(lang);
 
       shown.forEach(function (it) {
         var badge = it.badge ? '<span class="badge">' + esc(pick(BADGE[it.badge])) + "</span>" : "";
@@ -785,7 +873,7 @@
         html += '<div class="prices">' + prices + "</div></div>";
         if (desc) html += '<p class="item-desc">' + esc(desc) + "</p>";
         if (tags) html += '<div class="tags">' + tags + "</div>";
-        if (aller) html += '<p class="item-aller"><b>' + esc(lang === "ko" ? "알레르기" : lang === "ja" ? "アレルギー" : lang === "zh" ? "过敏原" : "Allergens") + "</b> " + aller + "</p>";
+        if (aller) html += '<p class="item-aller"><b>' + esc(allerLabel(lang)) + "</b> " + aller + "</p>";
         html += "</article>";
       });
       html += "</section>";
