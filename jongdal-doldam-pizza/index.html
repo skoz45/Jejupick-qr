@@ -595,6 +595,36 @@
         zh: "芝士、青椒、洋葱、黑橄榄与玉米粒。不含肉和火腿。",
         es: "Queso, pimiento verde, cebolla, aceituna negra y maíz dulce. Sin carne ni jamón."
       } },
+    { cat: "side", pork: 0, cheese: 0, seafood: 0, spicy: 0, chicken: 1,
+      prices: [ { sz: "1P", price: 4900 }, { sz: "2P", price: 9500 } ], tags: [], aller: ["chicken", "wheat"],
+      name: { ko: "점보닭다리", en: "Jumbo Chicken Leg", ja: "ジャンボ鶏もも", zh: "巨无霸鸡腿", es: "Muslo de pollo jumbo" },
+      desc: {
+        ko: "오븐에 구운 큼직한 닭다리. 1P 또는 2P로 주문하세요.",
+        en: "A large oven-roasted chicken leg. Order 1 or 2 pieces.",
+        ja: "オーブンで焼いた大ぶりの鶏もも。1Pまたは2Pでご注文ください。",
+        zh: "烤箱烤制的大鸡腿，可选1只或2只。",
+        es: "Un muslo de pollo grande asado al horno. Pida 1 o 2 piezas."
+      } },
+    { cat: "side", pork: 0, cheese: 0, seafood: 0, spicy: 0, chicken: 1,
+      prices: [ { sz: "5P", price: 6900 }, { sz: "10P", price: 11900 } ], tags: [], aller: ["chicken", "wheat"],
+      name: { ko: "윙봉", en: "Chicken Wings", ja: "手羽先", zh: "鸡翅", es: "Alitas de pollo" },
+      desc: {
+        ko: "겉은 바삭하게 구운 윙봉. 5P 또는 10P로 주문하세요.",
+        en: "Crisp-baked chicken wings, 5 or 10 pieces.",
+        ja: "外はカリッと焼き上げた手羽先。5Pまたは10Pで。",
+        zh: "烤得外皮酥脆的鸡翅，可选5只或10只。",
+        es: "Alitas horneadas y crujientes, 5 o 10 piezas."
+      } },
+    { cat: "side", pork: 0, cheese: 0, seafood: 0, spicy: 0, chicken: 1,
+      prices: pair(13900, 26900), tags: [], aller: ["chicken", "wheat", "soy"],
+      name: { ko: "후라이드닭강정", en: "Fried Gangjeong Chicken", ja: "フライドタッカンジョン", zh: "原味炸鸡块", es: "Pollo frito gangjeong (natural)" },
+      desc: {
+        ko: "담백하게 튀겨 낸 닭강정. M(중) 또는 L(대).",
+        en: "Crisp fried chicken pieces, plain. M or L.",
+        ja: "あっさり揚げたタッカンジョン。MまたはL。",
+        zh: "原味酥炸鸡块，可选M或L。",
+        es: "Trozos de pollo frito crujiente, sin salsa. M o L."
+      } },
     { cat: "side", pork: 0, cheese: 1, seafood: 0, spicy: 0,
       prices: one(11900), tags: ["cheese"], aller: ["dairy", "wheat", "soy"],
       name: { ko: "오븐치즈김치볶음밥", en: "Oven-baked Cheese Kimchi Fried Rice", ja: "チーズキムチチャーハン（オーブン焼き）", zh: "芝士泡菜炒饭（烤）", es: "Arroz frito con kimchi y queso al horno" },
@@ -625,26 +655,6 @@
         zh: "济州黑猪与芝士焗意面。",
         es: "Espagueti horneado con cerdo negro de Jeju y queso."
       } },
-    { cat: "side", pork: 0, cheese: 0, seafood: 0, spicy: 0, chicken: 1,
-      prices: [ { sz: "1P", price: 4900 }, { sz: "2P", price: 9500 } ], tags: [], aller: ["chicken", "wheat"],
-      name: { ko: "점보닭다리", en: "Jumbo Chicken Leg", ja: "ジャンボ鶏もも", zh: "巨无霸鸡腿", es: "Muslo de pollo jumbo" },
-      desc: {
-        ko: "오븐에 구운 큼직한 닭다리. 1P 또는 2P로 주문하세요.",
-        en: "A large oven-roasted chicken leg. Order 1 or 2 pieces.",
-        ja: "オーブンで焼いた大ぶりの鶏もも。1Pまたは2Pでご注文ください。",
-        zh: "烤箱烤制的大鸡腿，可选1只或2只。",
-        es: "Un muslo de pollo grande asado al horno. Pida 1 o 2 piezas."
-      } },
-    { cat: "side", pork: 0, cheese: 0, seafood: 0, spicy: 0, chicken: 1,
-      prices: [ { sz: "5P", price: 6900 }, { sz: "10P", price: 11900 } ], tags: [], aller: ["chicken", "wheat"],
-      name: { ko: "윙봉", en: "Chicken Wings", ja: "手羽先", zh: "鸡翅", es: "Alitas de pollo" },
-      desc: {
-        ko: "겉은 바삭하게 구운 윙봉. 5P 또는 10P로 주문하세요.",
-        en: "Crisp-baked chicken wings, 5 or 10 pieces.",
-        ja: "外はカリッと焼き上げた手羽先。5Pまたは10Pで。",
-        zh: "烤得外皮酥脆的鸡翅，可选5只或10只。",
-        es: "Alitas horneadas y crujientes, 5 o 10 piezas."
-      } },
     { cat: "side", pork: 1, cheese: 0, seafood: 0, spicy: 0,
       prices: one(6900), tags: [], aller: ["pork", "dairy", "wheat"],
       name: { ko: "소세지 3P", en: "Sausage 3 pcs", ja: "ソーセージ 3本", zh: "香肠 3根", es: "Salchicha (3 uds.)" },
@@ -654,16 +664,6 @@
         ja: "焼きソーセージ3本。",
         zh: "烤香肠3根。",
         es: "Tres salchichas a la plancha."
-      } },
-    { cat: "side", pork: 0, cheese: 0, seafood: 0, spicy: 0, chicken: 1,
-      prices: pair(13900, 26900), tags: [], aller: ["chicken", "wheat", "soy"],
-      name: { ko: "후라이드닭강정", en: "Fried Gangjeong Chicken", ja: "フライドタッカンジョン", zh: "原味炸鸡块", es: "Pollo frito gangjeong (natural)" },
-      desc: {
-        ko: "담백하게 튀겨 낸 닭강정. M(중) 또는 L(대).",
-        en: "Crisp fried chicken pieces, plain. M or L.",
-        ja: "あっさり揚げたタッカンジョン。MまたはL。",
-        zh: "原味酥炸鸡块，可选M或L。",
-        es: "Trozos de pollo frito crujiente, sin salsa. M o L."
       } },
     { cat: "side", pork: 0, cheese: 0, seafood: 0, spicy: 1, chicken: 1,
       prices: pair(14900, 27900), tags: ["spicy"], aller: ["chicken", "wheat", "soy"],
@@ -844,6 +844,19 @@
     "새비 생복피자": { src: "img/menu_saebi.jpg" },
     "골고루 흔딱피자": { src: "img/menu_golgolu.jpg" },
     "치즈오븐스파게티": { src: "img/menu_pasta.jpg" },
+    /* 사이드 실사 3종 (점보닭다리·윙봉·후라이드닭강정) */
+    "점보닭다리": { src: "img/menu_jumbo_leg.jpg" },
+    "윙봉": { src: "img/menu_wings.jpg" },
+    "후라이드닭강정": { src: "img/menu_fried_gangjeong.jpg" },
+    /* 디저트 실사 8종 */
+    "무화과얼그레이 케이크": { src: "img/menu_fig_earlgrey.jpg" },
+    "블랙 말차롤": { src: "img/menu_matcha_roll.jpg" },
+    "미니쿠키 사르르버터쿠키": { src: "img/menu_mini_cookie.jpg" },
+    "하트파이": { src: "img/menu_heart_pie.jpg" },
+    "딸기포레누아": { src: "img/menu_strawberry_foret.jpg" },
+    "사보이티라미수": { src: "img/menu_savoi_tiramisu.jpg" },
+    "번트 치즈케이크": { src: "img/menu_burnt_cheesecake.jpg" },
+    "티라미수 홀케이크": { src: "img/menu_tiramisu_whole.jpg" },
     /* 음료 실사 7종 (쉐이크 3 + 에이드 4) */
     "한라봉쉐이크": { src: "img/menu_hallabong_shake.jpg" },
     "청귤쉐이크": { src: "img/menu_greentangerine_shake.jpg" },
