@@ -7,9 +7,9 @@ GitHub Pages(무료 정적 호스팅)로 서비스되며, 서버나 빌드 과�
 
 | 페이지 | 주소 |
 | --- | --- |
-| 서비스 소개 | https://skoz45.github.io/Jejupick-qr/ |
-| 샘플 메뉴판 (한/영/일/중) | https://skoz45.github.io/Jejupick-qr/sample/ |
-| 종달돌담피자 실제 메뉴판 (한/영/일/중/스) | https://skoz45.github.io/Jejupick-qr/jongdal-doldam-pizza/ |
+| 서비스 소개 | https://menu.jejupick.ai.kr/ |
+| 샘플 메뉴판 (한/영/일/중) | https://menu.jejupick.ai.kr/sample/ |
+| 종달돌담피자 실제 메뉴판 (한/영/일/중/스) | https://menu.jejupick.ai.kr/jongdal-doldam-pizza/ |
 
 ## 구성
 
