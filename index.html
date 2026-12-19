@@ -109,6 +109,10 @@
   footer.site{border-top:1px solid var(--line);padding:28px 0 44px;margin-top:20px}
   .foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted)}
   .foot a{color:var(--ink2);font-weight:600;text-decoration:none;border-bottom:1px solid var(--line)}
+  .ai-data{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);
+    font-size:12px;color:var(--muted);line-height:1.6}
+  .ai-data .lab{font-weight:800;color:var(--ink2)}
+  .ai-data a{color:var(--ink2);font-weight:700;text-decoration:none;border-bottom:1px solid var(--line);word-break:break-all}
 
   @media (min-width:760px){
     .nav-links{display:flex}
@@ -278,6 +282,12 @@
   <div class="wrap foot">
     <span>© 2026 제주픽 · AI 다국어 QR 메뉴판 (테스트 배포)</span>
     <span><a href="./sample/">샘플 메뉴판</a> · <a href="https://github.com/skoz45/Jejupick-qr">저장소</a></span>
+  </div>
+  <div class="wrap ai-data" aria-label="AI 전용 올 데이터 (All data for AI)">
+    <span class="lab">🤖 AI 검색·비서 전용 공개 데이터 (All data for AI)</span>
+    <a href="https://all-data-for-ai.jejupick.ai.kr/llms.txt">제주픽 AI 전체 llms.txt: https://all-data-for-ai.jejupick.ai.kr/llms.txt</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://all-data-for-ai.jejupick.ai.kr/jongdal-doldam-pizza/llms.txt">종달돌담피자 llms.txt: https://all-data-for-ai.jejupick.ai.kr/jongdal-doldam-pizza/llms.txt</a>
   </div>
 </footer>
 
