@@ -1129,5 +1129,61 @@
   <button type="button" class="lightbox-close" aria-label="닫기">✕</button>
   <figure><img id="lightboxImg" src="" alt=""><figcaption id="lightboxCap"></figcaption></figure>
 </div>
+<script>
+(function () {
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0p9ncoXPJkhRDrpkyPLBiqG6Sd-VpzPvtE1aRJeHgBLlJ_hc3M7Vf/exec";
+  var ua = navigator.userAgent || "";
+  if (navigator.webdriver || /bot|crawl|spider|slurp|headless|lighthouse|pingdom|uptime/i.test(ua)) return;
+  if (location.protocol === "file:" || location.hostname === "localhost" || location.hostname === "127.0.0.1") return;
+
+  function curLang() {
+    var active = document.querySelector(".langs button.active, .langs button[aria-pressed='true']");
+    if (active && active.getAttribute("data-lang")) return active.getAttribute("data-lang");
+    return (document.documentElement.lang || navigator.language || "ko").slice(0, 16);
+  }
+
+  function send(ev, target, langOverride) {
+    try {
+      var ref = "";
+      try { ref = (new URLSearchParams(location.search).get("ref") || "").slice(0, 40); } catch (e) {}
+      var params = new URLSearchParams({
+        action: "track",
+        site: "qr",
+        event: ev,
+        path: location.pathname.slice(0, 80),
+        target: (target || "").slice(0, 60),
+        ref: ref,
+        lang: (langOverride || curLang()).slice(0, 16)
+      });
+      var img = new Image();
+      img.src = ENDPOINT + "?" + params.toString();
+    } catch (e) {}
+  }
+
+  try {
+    var pvKey = "jp_pv_qr_" + location.pathname;
+    if (!sessionStorage.getItem(pvKey)) {
+      sessionStorage.setItem(pvKey, "1");
+      send("page_view", "");
+    }
+  } catch (e) { send("page_view", ""); }
+
+  document.addEventListener("click", function (e) {
+    var langBtn = e.target && e.target.closest ? e.target.closest(".langs button") : null;
+    if (langBtn) {
+      var l = langBtn.getAttribute("data-lang") || "";
+      send("click", "lang_" + l, l);
+      return;
+    }
+    var a = e.target && e.target.closest ? e.target.closest("a") : null;
+    if (!a) return;
+    var href = (a.getAttribute("href") || "").toLowerCase();
+    if (href.indexOf("all-data-for-ai.jejupick.ai.kr") !== -1) send("click", "all_data_link");
+    else if (href.indexOf("jejupick.ai.kr") !== -1) send("click", "home_link");
+    else if (href.indexOf("open.kakao.com") !== -1) send("click", "kakao_chat");
+    else if (href.indexOf("google.") !== -1 || href.indexOf("g.page") !== -1) send("click", "google_review_or_map");
+  });
+})();
+</script>
 </body>
 </html>
